@@ -3,7 +3,8 @@ const ITERATIONS = 100000;
 // I18n Dictionary
 const i18n = {
     zh: {
-        page_title: "NodeAuth Worker 部署辅助工具",
+        page_title: "NodeAuth BYOS 部署辅助工具",
+        page_description: "NodeAuth BYOS 部署辅助工具（支持 Cloudflare Worker 与自托管部署）。免费浏览器本地开发工具集：生成高强度 JWT_SECRET 密钥、Base64/Hex 编码，以及基于 AES-256-GCM 与 PBKDF2 的环境变量批量加密。",
         lang_btn: "EN",
         header_sub: "部署辅助工具",
         nav_random: "随机密钥",
@@ -47,11 +48,22 @@ const i18n = {
         link_license: "授权中心",
         link_wiki: "Wiki文档",
         link_tools: "部署工具",
-        url_website: "https://www.nodeauth.io/cn/",
-        url_wiki: "https://wiki.nodeauth.io/cn/"
+        url_website: "https://nodeauth.io/cn/",
+        url_wiki: "https://wiki.nodeauth.io/cn/",
+        seo_heading: "专为 NodeAuth BYOS 与 Cloudflare Worker 部署打造",
+        seo_lead: "所有密钥生成、编码转换与 AES-256-GCM 加密均严格在您的浏览器本地通过 Web Crypto API 完成，任何敏感密钥与环境变量都不会上传至服务器。",
+        seo_c1_title: "随机 JWT 与加密密钥生成",
+        seo_c1_desc: "一键生成 256-bit、512-bit 或 1024-bit 密码学安全随机字符串，适用于 JWT_SECRET 与 ENCRYPTION_KEY。",
+        seo_c2_title: "Base64 与 Hex 环境变量编码",
+        seo_c2_desc: "将包含换行符或特殊字符的敏感环境变量转换为符合 NodeAuth 解析规范的 base64: 或 hex: 格式。",
+        seo_c3_title: "AES-256-GCM 批量并行加密",
+        seo_c3_desc: "支持多行 KEY=VALUE 解析，结合 100k 次 PBKDF2 派生与可选 NODEAUTH_LICENSE Logic Lock 授权锁机制。",
+        seo_c4_title: "纯本地零上传安全保障",
+        seo_c4_desc: "纯静态前端工具集，无任何后端存储或数据传输，离线状态下同样可用于 BYOS 与 Cloudflare Worker 配置。"
     },
     en: {
-        page_title: "NodeAuth Worker Deploy Helper",
+        page_title: "NodeAuth BYOS Deploy Helper",
+        page_description: "NodeAuth BYOS Deploy Helper. Free browser-local toolkit for Cloudflare Worker and self-hosted deployments: generate JWT secrets, encode Base64/Hex, and batch encrypt AES-256-GCM env variables.",
         lang_btn: "中文",
         header_sub: "Deploy Helper",
         nav_random: "Random Secret",
@@ -95,13 +107,25 @@ const i18n = {
         link_license: "License Center",
         link_wiki: "Wiki Docs",
         link_tools: "Deployment Tools",
-        url_website: "https://www.nodeauth.io",
-        url_wiki: "https://wiki.nodeauth.io"
+        url_website: "https://nodeauth.io",
+        url_wiki: "https://wiki.nodeauth.io",
+        seo_heading: "Built for NodeAuth BYOS & Cloudflare Worker Deployments",
+        seo_lead: "Every key generation, encoding, and AES-256-GCM encryption runs strictly inside your browser via the Web Crypto API. No secrets or environment variables ever leave your device.",
+        seo_c1_title: "Random JWT & Encryption Secrets",
+        seo_c1_desc: "Generate 256-bit, 512-bit, or 1024-bit cryptographically secure strings for JWT_SECRET and ENCRYPTION_KEY.",
+        seo_c2_title: "Base64 & Hex Env Encoding",
+        seo_c2_desc: "Wrap multi-line or special-character environment values into base64: or hex: format compatible with NodeAuth Workers.",
+        seo_c3_title: "AES-256-GCM Batch Encryption",
+        seo_c3_desc: "Encrypt multiple KEY=VALUE secrets in parallel using 100k-iteration PBKDF2 derivation and optional NODEAUTH_LICENSE Logic Lock.",
+        seo_c4_title: "Zero-Upload Browser Security",
+        seo_c4_desc: "Pure client-side static toolkit with zero server transmission, ready for offline BYOS and Cloudflare Worker configuration."
     }
 };
 
-let currentLang = localStorage.getItem('nodeauth-lang') ||
-    (navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en');
+let currentLang = window.location.pathname.startsWith('/cn')
+    ? 'zh'
+    : (localStorage.getItem('nodeauth-lang') ||
+        (navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en'));
 
 // UI Logic
 function showToast(message, type = 'info') {
@@ -152,12 +176,22 @@ function toggleLang() {
     currentLang = currentLang === 'zh' ? 'en' : 'zh';
     localStorage.setItem('nodeauth-lang', currentLang);
     applyLang();
+
+    const targetPath = currentLang === 'zh' ? '/cn/' : '/';
+    if (window.location.pathname !== targetPath) {
+        window.history.replaceState(null, '', targetPath + window.location.search + window.location.hash);
+    }
 }
 
 function applyLang() {
     const dict = i18n[currentLang];
-    document.documentElement.lang = currentLang;
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
     if (dict.page_title) document.title = dict.page_title;
+
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && dict.page_description) {
+        metaDesc.setAttribute('content', dict.page_description);
+    }
 
     const attrMap = {
         'data-i18n': 'innerHTML',

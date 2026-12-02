@@ -1,11 +1,11 @@
-{
+ {
     "compilerOptions": {
         "target": "esnext",
         "module": "esnext",
         "lib": [
             "esnext"
         ],
-        "moduleResolution": "node",
+        "moduleResolution": "bundler",
         "strict": true,
         "allowJs": true,
         "checkJs": false,

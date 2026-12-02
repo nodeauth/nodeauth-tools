@@ -5,11 +5,66 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="NodeAuth Worker Deploy Helper. Free online developer toolkit: Generate high-strength JWT secrets, encode Base64/Hex, and securely batch encrypt AES environment variables in the browser.">
-    <title data-i18n="page_title">NodeAuth Worker Deploy Helper</title>
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-    <link rel="stylesheet" href="assets/style.css">
+        content="NodeAuth BYOS Deploy Helper. Free browser-local toolkit for Cloudflare Worker and self-hosted deployments: generate JWT secrets, encode Base64/Hex, and batch encrypt AES-256-GCM env variables.">
+    <title data-i18n="page_title">NodeAuth BYOS Deploy Helper</title>
+    <link rel="canonical" href="https://tools.nodeauth.io/">
+    <link rel="alternate" hreflang="en" href="https://tools.nodeauth.io/">
+    <link rel="alternate" hreflang="zh-CN" href="https://tools.nodeauth.io/cn/">
+    <link rel="alternate" hreflang="x-default" href="https://tools.nodeauth.io/">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/assets/style.css">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NodeAuth">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://tools.nodeauth.io/">
+    <meta property="og:title" content="NodeAuth BYOS Deploy Helper">
+    <meta property="og:description"
+        content="Free browser-local toolkit for Cloudflare Worker and BYOS deployments: generate JWT secrets, encode Base64/Hex, and batch encrypt AES-256-GCM env variables.">
+    <meta property="og:image" content="https://tools.nodeauth.io/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://tools.nodeauth.io/">
+    <meta name="twitter:title" content="NodeAuth BYOS Deploy Helper">
+    <meta name="twitter:description"
+        content="Free browser-local toolkit for Cloudflare Worker and BYOS deployments: generate JWT secrets, encode Base64/Hex, and batch encrypt AES-256-GCM env variables.">
+    <meta name="twitter:image" content="https://tools.nodeauth.io/og-image.png">
+    <!-- Structured Data -->
+    <script id="ld-json" type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "NodeAuth BYOS Deploy Helper",
+        "url": "https://tools.nodeauth.io/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "en",
+        "description": "Free browser-local toolkit for NodeAuth BYOS and Cloudflare Worker deployments: generate high-strength JWT secrets, encode Base64/Hex, and batch encrypt AES-256-GCM environment variables.",
+        "image": "https://tools.nodeauth.io/og-image.png",
+        "featureList": [
+            "Cryptographically secure random JWT_SECRET and ENCRYPTION_KEY generator",
+            "Base64 and Hex environment variable encoder",
+            "AES-256-GCM batch encryptor with PBKDF2 key derivation and Logic Lock",
+            "100% browser-local execution with Web Crypto API"
+        ],
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "NextMatrix LLC",
+            "url": "https://nextmatrix.app/"
+        }
+    }
+    </script>
     <!-- Google Fonts for typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
@@ -104,7 +159,7 @@
         <aside class="sidebar" id="mobile-sidebar">
             <div class="sidebar-header">
                 <div class="brand-group">
-                    <img src="assets/logo.svg" alt="NodeAuth Logo" class="logo">
+                    <img src="/assets/logo.svg" alt="NodeAuth Logo" class="logo">
                     <div class="brand">
                         <h2>NodeAuth</h2>
                         <span data-i18n="header_sub" class="brand-sub">Deploy Helper</span>
@@ -160,33 +215,34 @@
             <div class="sidebar-footer">
                 <div class="footer-links">
                     <h3 class="footer-heading">NodeAuth Links</h3>
-                    <a href="https://www.nodeauth.io/cn/" data-i18n-href="url_website" target="_blank"
-                        class="footer-link">
+                    <a href="https://nodeauth.io/" data-i18n-href="url_website" target="_blank"
+                        rel="noopener noreferrer" class="footer-link">
                         <span data-i18n="link_website">NodeAuth Home</span>
                         <svg>
                             <use href="#icon-external" />
                         </svg>
                     </a>
-                    <a href="https://demo.nodeauth.io" target="_blank" class="footer-link">
+                    <a href="https://demo.nodeauth.io" target="_blank" rel="noopener noreferrer" class="footer-link">
                         <span data-i18n="link_demo">Online Demo</span>
                         <svg>
                             <use href="#icon-external" />
                         </svg>
                     </a>
-                    <a href="https://license.nextmatrix.app" target="_blank" class="footer-link">
+                    <a href="https://license.nextmatrix.app" target="_blank" rel="noopener noreferrer" class="footer-link">
                         <span data-i18n="link_license">License Center</span>
                         <svg>
                             <use href="#icon-external" />
                         </svg>
                     </a>
-                    <a href="https://wiki.nodeauth.io" data-i18n-href="url_wiki" target="_blank" class="footer-link">
+                    <a href="https://wiki.nodeauth.io/" data-i18n-href="url_wiki" target="_blank"
+                        rel="noopener noreferrer" class="footer-link">
                         <span data-i18n="link_wiki">Wiki Docs</span>
                         <svg>
                             <use href="#icon-external" />
                         </svg>
                     </a>
-                    <a href="https://tools.nodeauth.io" target="_blank" class="footer-link">
-                        <span data-i18n="link_tools">Tools</span>
+                    <a href="https://tools.nodeauth.io/" target="_blank" rel="noopener noreferrer" class="footer-link">
+                        <span data-i18n="link_tools">Deployment Tools</span>
                         <svg>
                             <use href="#icon-external" />
                         </svg>
@@ -205,7 +261,7 @@
             <!-- Tool: Random Secret -->
             <section id="tool-random" class="tool-section active-tool">
                 <div class="section-header">
-                    <h1 class="title-with-icon">
+                    <h1 class="title-with-icon tool-title">
                         <svg>
                             <use href="#icon-random" />
                         </svg>
@@ -243,12 +299,12 @@
             <!-- Tool: Base64 -->
             <section id="tool-base64" class="tool-section">
                 <div class="section-header">
-                    <h1 class="title-with-icon">
+                    <h2 class="title-with-icon tool-title">
                         <svg>
                             <use href="#icon-code" />
                         </svg>
                         <span data-i18n="t2_title">Base64 Encoder</span>
-                    </h1>
+                    </h2>
                     <p class="subtitle" data-i18n="t2_subtitle">Encodes variables into base64: prefix format.</p>
                 </div>
 
@@ -275,12 +331,12 @@
             <!-- Tool: Hex -->
             <section id="tool-hex" class="tool-section">
                 <div class="section-header">
-                    <h1 class="title-with-icon">
+                    <h2 class="title-with-icon tool-title">
                         <svg>
                             <use href="#icon-hex" />
                         </svg>
                         <span data-i18n="t_hex_title">Hex Encoder</span>
-                    </h1>
+                    </h2>
                     <p class="subtitle" data-i18n="t_hex_subtitle">Encodes sensitive values into hex: prefix format.</p>
                 </div>
 
@@ -307,12 +363,12 @@
             <!-- Tool: AES -->
             <section id="tool-aes" class="tool-section">
                 <div class="section-header">
-                    <h1 class="title-with-icon">
+                    <h2 class="title-with-icon tool-title">
                         <svg>
                             <use href="#icon-lock" />
                         </svg>
                         <span data-i18n="t3_title">AES Batch Encryptor</span>
-                    </h1>
+                    </h2>
                     <p class="subtitle" data-i18n="t3_subtitle">Browser-local batch encryption for KEY=VALUE envs.</p>
                 </div>
 
@@ -356,22 +412,46 @@
                 </div>
             </section>
 
+            <!-- Always-visible Overview & Security Summary -->
+            <section class="seo-overview" aria-labelledby="seo-overview-title">
+                <h2 id="seo-overview-title" class="seo-overview-title" data-i18n="seo_heading">Built for NodeAuth BYOS &amp; Cloudflare Worker Deployments</h2>
+                <p class="seo-overview-lead" data-i18n="seo_lead">Every key generation, encoding, and AES-256-GCM encryption runs strictly inside your browser via the Web Crypto API. No secrets or environment variables ever leave your device.</p>
+                <div class="seo-grid">
+                    <article class="seo-card">
+                        <h3 data-i18n="seo_c1_title">Random JWT &amp; Encryption Secrets</h3>
+                        <p data-i18n="seo_c1_desc">Generate 256-bit, 512-bit, or 1024-bit cryptographically secure strings for JWT_SECRET and ENCRYPTION_KEY.</p>
+                    </article>
+                    <article class="seo-card">
+                        <h3 data-i18n="seo_c2_title">Base64 &amp; Hex Env Encoding</h3>
+                        <p data-i18n="seo_c2_desc">Wrap multi-line or special-character environment values into base64: or hex: format compatible with NodeAuth Workers.</p>
+                    </article>
+                    <article class="seo-card">
+                        <h3 data-i18n="seo_c3_title">AES-256-GCM Batch Encryption</h3>
+                        <p data-i18n="seo_c3_desc">Encrypt multiple KEY=VALUE secrets in parallel using 100k-iteration PBKDF2 derivation and optional NODEAUTH_LICENSE Logic Lock.</p>
+                    </article>
+                    <article class="seo-card">
+                        <h3 data-i18n="seo_c4_title">Zero-Upload Browser Security</h3>
+                        <p data-i18n="seo_c4_desc">Pure client-side static toolkit with zero server transmission, ready for offline BYOS and Cloudflare Worker configuration.</p>
+                    </article>
+                </div>
+            </section>
+
             <!-- Mobile Footer -->
             <footer class="main-footer mobile-only">
                 <div class="links">
-                    <a href="https://www.nodeauth.io/cn/" data-i18n-href="url_website" target="_blank">
+                    <a href="https://nodeauth.io/" data-i18n-href="url_website" target="_blank" rel="noopener noreferrer">
                         <span data-i18n="link_website">NodeAuth Home</span>
                     </a>
-                    <a href="https://demo.nodeauth.io" target="_blank">
+                    <a href="https://demo.nodeauth.io" target="_blank" rel="noopener noreferrer">
                         <span data-i18n="link_demo">Online Demo</span>
                     </a>
-                    <a href="https://license.nextmatrix.app" target="_blank">
+                    <a href="https://license.nextmatrix.app" target="_blank" rel="noopener noreferrer">
                         <span data-i18n="link_license">License Center</span>
                     </a>
-                    <a href="https://wiki.nodeauth.io" data-i18n-href="url_wiki" target="_blank">
+                    <a href="https://wiki.nodeauth.io/" data-i18n-href="url_wiki" target="_blank" rel="noopener noreferrer">
                         <span data-i18n="link_wiki">Wiki Docs</span>
                     </a>
-                    <a href="https://tools.nodeauth.io" target="_blank">
+                    <a href="https://tools.nodeauth.io/" target="_blank" rel="noopener noreferrer">
                         <span data-i18n="link_tools">Deployment Tools</span>
                     </a>
                 </div>
@@ -383,7 +463,7 @@
     <!-- Toast Container -->
     <div id="toast-container" class="toast-container"></div>
 
-    <script src="assets/app.js"></script>
+    <script src="/assets/app.js"></script>
 </body>
 
 </html>
