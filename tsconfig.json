@@ -1,4 +1,4 @@
- {
+{
     "compilerOptions": {
         "target": "esnext",
         "module": "esnext",
@@ -11,11 +11,18 @@
         "checkJs": false,
         "noEmit": true,
         "isolatedModules": true,
+        "paths": {
+            "@/*": [
+                "./src/*"
+            ]
+        },
         "types": [
             "@cloudflare/workers-types"
         ]
     },
     "include": [
-        "src/**/*.ts"
+        "src/index.ts",
+        "src/server/**/*.ts",
+        "src/shared/**/*.ts"
     ]
 }

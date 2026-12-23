@@ -1,21 +1,30 @@
 {
     "name": "nodeauth-tools",
     "version": "1.0.0",
+    "type": "module",
     "private": true,
     "scripts": {
-        "dev": "wrangler dev",
-        "deploy": "wrangler deploy",
-        "cf-typegen": "wrangler types"
+        "build": "vite build",
+        "typecheck": "tsc --project tsconfig.json --noEmit && tsc --project src/client/tsconfig.json --noEmit && tsc --project tests/tsconfig.json --noEmit",
+        "test": "vitest run",
+        "predev": "npm run build",
+        "dev": "wrangler dev --ip 0.0.0.0 --port 58787",
+        "cf-typegen": "wrangler types --include-runtime=false"
     },
     "dependencies": {
-        "hono": "4.13.13"
+        "hono": "^4.13.28"
     },
     "devDependencies": {
         "@cloudflare/workers-types": "5.20261023.1",
-        "wrangler": "4.153.0"
+        "happy-dom": "^21.0.4",
+        "typescript": "^7.1.2",
+        "vite": "^8.4.5",
+        "vitest": "^5.1.2",
+        "wrangler": "^4.177.0"
     },
     "allowScripts": {
         "esbuild@0.28.2": true,
-        "workerd@1.20261023.1": true
+        "fsevents@2.3.3": true,
+        "workerd@1.20261217.1": true
     }
 }

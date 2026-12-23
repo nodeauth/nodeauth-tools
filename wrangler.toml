@@ -10,7 +10,7 @@ pattern = "tools.nodeauth.io/*"
 zone_name = "nodeauth.io"
 
 [assets]
-directory = "./public"
+directory = "./dist"
 binding = "ASSETS"
 
 [observability]
