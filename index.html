@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="NodeAuth BYOS Deploy Helper. Free browser-local toolkit for Cloudflare Worker and self-hosted deployments: generate JWT secrets, encode Base64/Hex, and batch encrypt AES-256-GCM env variables.">
+    <title data-i18n="page_title">NodeAuth BYOS Deploy Helper</title>
+    <link rel="canonical" href="https://tools.nodeauth.io/">
+    <link rel="alternate" hreflang="en" href="https://tools.nodeauth.io/">
+    <link rel="alternate" hreflang="zh-CN" href="https://tools.nodeauth.io/cn/">
+    <link rel="alternate" hreflang="x-default" href="https://tools.nodeauth.io/">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/src/client/styles/style.css">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NodeAuth">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://tools.nodeauth.io/">
+    <meta property="og:title" content="NodeAuth BYOS Deploy Helper">
+    <meta property="og:description"
+        content="Free browser-local toolkit for Cloudflare Worker and BYOS deployments: generate JWT secrets, encode Base64/Hex, and batch encrypt AES-256-GCM env variables.">
+    <meta property="og:image" content="https://tools.nodeauth.io/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://tools.nodeauth.io/">
+    <meta name="twitter:title" content="NodeAuth BYOS Deploy Helper">
+    <meta name="twitter:description"
+        content="Free browser-local toolkit for Cloudflare Worker and BYOS deployments: generate JWT secrets, encode Base64/Hex, and batch encrypt AES-256-GCM env variables.">
+    <meta name="twitter:image" content="https://tools.nodeauth.io/og-image.png">
+    <!-- Structured Data -->
+    <script id="ld-json" type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "NodeAuth BYOS Deploy Helper",
+        "url": "https://tools.nodeauth.io/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "en",
+        "description": "Free browser-local toolkit for NodeAuth BYOS and Cloudflare Worker deployments: generate high-strength JWT secrets, encode Base64/Hex, and batch encrypt AES-256-GCM environment variables.",
+        "image": "https://tools.nodeauth.io/og-image.png",
+        "featureList": [
+            "Cryptographically secure random JWT_SECRET and ENCRYPTION_KEY generator",
+            "Base64 and Hex environment variable encoder",
+            "AES-256-GCM batch encryptor with PBKDF2 key derivation and Logic Lock",
+            "100% browser-local execution with Web Crypto API"
+        ],
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "NextMatrix LLC",
+            "url": "https://nextmatrix.app/"
+        }
+    }
+    </script>
+    <!-- Google Fonts for typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- SVG Icon Sprite -->
+    <svg style="display:none">
+        <symbol id="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+        </symbol>
+        <symbol id="icon-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </symbol>
+        <symbol id="icon-error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="15" y1="9" x2="9" y2="15"></line>
+            <line x1="9" y1="9" x2="15" y2="15"></line>
+        </symbol>
+        <symbol id="icon-random" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 3h5v5" />
+            <path d="M4 20L21 3" />
+            <path d="M21 16v5h-5" />
+            <path d="M15 15l6 6" />
+            <path d="M4 4l5 5" />
+        </symbol>
+        <symbol id="icon-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" />
+        </symbol>
+        <symbol id="icon-hex" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+        </symbol>
+        <symbol id="icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </symbol>
+        <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </symbol>
+        <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </symbol>
+        <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </symbol>
+        <symbol id="icon-lang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 8 6 6" />
+            <path d="m4 14 6-6 2-3" />
+            <path d="M2 5h12" />
+            <path d="M7 2h1" />
+            <path d="m22 22-5-10-5 10" />
+            <path d="m14 18 6 0" />
+        </symbol>
+        <symbol id="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+        </symbol>
+        <symbol id="icon-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+            <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+            <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+            <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+        </symbol>
+        <symbol id="icon-github" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+        </symbol>
+        <symbol id="icon-cloudflare" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.3 12.8c-.3-.8-.8-1.5-1.5-2-.6-.5-1.4-.8-2.3-.9-.6-.1-1.2 0-1.8.2-.2-.6-.5-1.1-.9-1.6-.5-.5-1.1-.9-1.7-1.2-.7-.3-1.4-.4-2.1-.4-1.1 0-2.2.3-3.1.9-.9.6-1.6 1.4-2 2.4-.6.2-1.1.5-1.6.9-.5.4-.8.9-1 1.5-.2.6-.3 1.2-.2 1.8.1.6.3 1.2.7 1.7.4.5.9.8 1.5 1.1.6.2 1.2.3 1.8.3h14.2c.8 0 1.5-.3 2.1-.8.6-.6.9-1.3.9-2.1.1-.9-.2-1.8-.8-2.5-.6-.8-1.4-1.2-2.3-1.3z"/>
+        </symbol>
+        <symbol id="icon-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10" stroke-opacity="0.25" />
+            <path d="M12 2a10 10 0 0 1 10 10" />
+        </symbol>
+    </svg>
+
+    <div id="app" class="dashboard">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="mobile-sidebar">
+            <div class="sidebar-header">
+                <div class="brand-group">
+                    <img src="/assets/logo.svg" alt="NodeAuth Logo" class="logo">
+                    <div class="brand">
+                        <span class="brand-name">NodeAuth</span>
+                        <span data-i18n="header_sub" class="brand-sub">Deploy Helper</span>
+                    </div>
+                </div>
+
+                <div class="theme-lang-controls mobile-only">
+                    <button type="button" data-action="toggle-theme" class="minimal-icon-btn theme-btn" title="Toggle Theme">
+                        <svg>
+                            <use href="#icon-sun" />
+                        </svg>
+                    </button>
+                    <button type="button" data-action="toggle-lang" class="minimal-icon-btn lang-btn" data-i18n-title="lang_btn_title">
+                        <svg>
+                            <use href="#icon-lang" />
+                        </svg>
+                    </button>
+                    <button type="button" class="minimal-icon-btn mobile-menu-btn" data-action="toggle-menu">
+                        <svg>
+                            <use href="#icon-menu" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-action="switch-tab" data-target="deploy">
+                    <svg>
+                        <use href="#icon-rocket" />
+                    </svg>
+                    <span data-i18n="nav_deploy">Deploy Wizard</span>
+                </button>
+                <button class="nav-item" data-action="switch-tab" data-target="random">
+                    <svg>
+                        <use href="#icon-random" />
+                    </svg>
+                    <span data-i18n="nav_random">Random Secret</span>
+                </button>
+                <button class="nav-item" data-action="switch-tab" data-target="base64">
+                    <svg>
+                        <use href="#icon-code" />
+                    </svg>
+                    <span data-i18n="nav_base64">Base64 Encoder</span>
+                </button>
+                <button class="nav-item" data-action="switch-tab" data-target="hex">
+                    <svg>
+                        <use href="#icon-hex" />
+                    </svg>
+                    <span data-i18n="nav_hex">Hex Encoder</span>
+                </button>
+                <button class="nav-item" data-action="switch-tab" data-target="aes">
+                    <svg>
+                        <use href="#icon-lock" />
+                    </svg>
+                    <span data-i18n="nav_aes">AES Batch Encryptor</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="footer-links">
+                    <h3 class="footer-heading" data-i18n="footer_links_heading">NodeAuth Links</h3>
+                    <a href="https://nodeauth.io/" data-i18n-href="url_website" target="_blank"
+                        rel="noopener noreferrer" class="footer-link">
+                        <span data-i18n="link_website">NodeAuth Home</span>
+                        <svg>
+                            <use href="#icon-external" />
+                        </svg>
+                    </a>
+                    <a href="https://demo.nodeauth.io" target="_blank" rel="noopener noreferrer" class="footer-link">
+                        <span data-i18n="link_demo">Online Demo</span>
+                        <svg>
+                            <use href="#icon-external" />
+                        </svg>
+                    </a>
+                    <a href="https://license.nextmatrix.app/?product=nodeauth" target="_blank" rel="noopener noreferrer" class="footer-link">
+                        <span data-i18n="link_license">License Center</span>
+                        <svg>
+                            <use href="#icon-external" />
+                        </svg>
+                    </a>
+                    <a href="https://wiki.nodeauth.io/" data-i18n-href="url_wiki" target="_blank"
+                        rel="noopener noreferrer" class="footer-link">
+                        <span data-i18n="link_wiki">Wiki Docs</span>
+                        <svg>
+                            <use href="#icon-external" />
+                        </svg>
+                    </a>
+                    <a href="https://tools.nodeauth.io/" target="_blank" rel="noopener noreferrer" class="footer-link">
+                        <span data-i18n="link_tools">Deployment Tools</span>
+                        <svg>
+                            <use href="#icon-external" />
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="footer-copyright">
+                    © <span class="copyright-year"></span> NodeAuth. All rights reserved.
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <header class="page-hero">
+                <div class="page-hero-text">
+                    <h1 class="page-hero-title" data-i18n="page_title">NodeAuth BYOS Deploy Helper</h1>
+                    <p class="page-hero-sub" data-i18n="page_subtitle">One-click deploy wizard, local key generation, and env encryption for Cloudflare Workers and Docker deployments.</p>
+                </div>
+                <div class="page-hero-actions desktop-only">
+                    <button type="button" data-action="toggle-theme" class="minimal-icon-btn theme-btn" data-i18n-title="theme_btn" title="Toggle Theme">
+                        <svg>
+                            <use href="#icon-sun" />
+                        </svg>
+                    </button>
+                    <button type="button" data-action="toggle-lang" class="minimal-icon-btn lang-btn" data-i18n-title="lang_btn_title">
+                        <svg>
+                            <use href="#icon-lang" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Tool: Cloudflare Worker Deploy Wizard -->
+            <section id="tool-deploy" class="tool-section active-tool">
+                <div class="section-header">
+                    <h2 class="title-with-icon tool-title">
+                        <svg>
+                            <use href="#icon-rocket" />
+                        </svg>
+                        <span data-i18n="deploy_title">Cloudflare Worker Deploy Wizard</span>
+                    </h2>
+                    <p class="subtitle" data-i18n="deploy_subtitle">Deploy NodeAuth effortlessly: auto-provisions cloud database, derives high-strength keys, and enables GitHub OAuth in minutes.</p>
+                </div>
+
+                <!-- Wizard Step 1: GitHub Source & Identity -->
+                <div class="glass-card mb-4 wizard-step active" id="wizard-step-1">
+                    <!-- Collapsed Pill View -->
+                    <div class="wizard-step-pill" id="wizard-step-1-pill" style="display: none;" data-action="toggle-step" data-step="1">
+                        <div class="pill-left">
+                            <span class="pill-badge">STEP 1</span>
+                            <span class="pill-check">✓</span>
+                            <strong class="pill-title" id="wizard-step-1-pill-title" data-i18n="pill_step1_connected">GitHub Connected: @{user}</strong>
+                        </div>
+                        <button type="button" class="pill-edit-btn" data-action="toggle-step" data-step="1" data-i18n="btn_step_edit">View / Edit</button>
+                    </div>
+
+                    <!-- Step Body -->
+                    <div class="wizard-step-body" id="wizard-step-1-body">
+                        <div class="card-step-badge-row">
+                            <div class="card-step-title-group">
+                                <div class="card-step-badge">STEP 1</div>
+                                <h3 class="card-sub-heading" data-i18n="deploy_step1_title">Connect GitHub Account</h3>
+                            </div>
+                            <button type="button" class="btn-step-fold hidden" id="wizard-step-1-fold-btn" data-action="toggle-step" data-step="1" data-i18n="btn_step_fold">Collapse ✕</button>
+                        </div>
+                        <p class="text-dim text-sm mb-3" data-i18n="deploy_step1_desc">Connect your GitHub account. The wizard automatically forks nodeauth-byos to your account and reads your GitHub email.</p>
+
+                        <!-- GitHub Disconnected State: Sequential Guide (Streamlined flow) -->
+                        <div id="gh-input-section" class="guide-substeps">
+                            <!-- Substep 1: Token Acquisition Action -->
+                            <div class="guide-step-block">
+                                <div class="guide-block-title" data-i18n="deploy_gh_step1_title">① Generate GitHub Personal Access Token</div>
+                                <div class="guide-block-desc" data-i18n="deploy_gh_step1_desc">Keep the pre-checked defaults in the new window, scroll to the bottom, and click <strong>Generate token</strong> to copy.</div>
+                                <a href="https://github.com/settings/tokens/new?scopes=public_repo,read:user,user:email&description=NodeAuth+Deployer" target="_blank" rel="noopener noreferrer" class="btn-action primary guide-ext-btn">
+                                    <span data-i18n="deploy_gh_btn_goto">Generate Token ↗</span>
+                                </a>
+                            </div>
+
+                            <!-- Substep 2: Fill Token & Verify -->
+                            <div class="form-group mt-3">
+                                <label for="manual-gh-token" class="font-medium" data-i18n="deploy_gh_step2_label">② Paste Token & Connect:</label>
+                                <input type="password" id="manual-gh-token" placeholder="Paste token starting with ghp_..." data-placeholder="deploy_gh_ph" data-action-input="sync-gh-btn" data-action-enter="verify-github" autocomplete="off">
+                            </div>
+
+                            <div class="action-row align-left mt-3">
+                                <button type="button" class="btn-action primary" id="btn-verify-gh" data-action="verify-github" disabled>
+                                    <svg class="btn-icon"><use href="#icon-github"/></svg>
+                                    <span data-i18n="deploy_gh_btn_verify">Verify & Connect GitHub</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- GitHub Connected Pill -->
+                        <div id="gh-connected-section" class="connected-banner hidden">
+                            <div class="connected-user-info">
+                                <img id="gh-avatar" src="" alt="avatar" class="user-avatar" />
+                                <div class="user-meta">
+                                    <div class="user-name-row">
+                                        <strong id="gh-username">@username</strong>
+                                        <span class="badge badge-connected" data-i18n="badge_verified">Verified ✓</span>
+                                    </div>
+                                    <div class="text-xs text-dim" id="gh-email-preview" data-i18n="step_admin_email_loading">Admin Email: Loading...</div>
+                                    <div class="text-xs text-dim gh-repo-row">
+                                        <span data-i18n="step_target_repo">Repository Target: nodeauth-byos</span>
+                                        <a id="gh-repo-link" href="https://github.com/nodeauth/nodeauth-byos" target="_blank" rel="noopener noreferrer" class="repo-inline-link">nodeauth-byos</a>
+                                        <span id="gh-repo-sync-status" class="repo-sync-tag"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="connected-actions">
+                                <button type="button" class="btn-action secondary text-xs" data-action="disconnect-github" data-i18n="btn_switch_account">Switch Account</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wizard Step 2: Deploy via Cloudflare Git Integration -->
+                <div class="glass-card mb-4 wizard-step locked" id="wizard-step-2">
+                    <!-- Collapsed Pill View -->
+                    <div class="wizard-step-pill" id="wizard-step-2-pill" style="display: none;" data-action="toggle-step" data-step="2">
+                        <div class="pill-left">
+                            <span class="pill-badge">STEP 2</span>
+                            <span class="pill-check">✓</span>
+                            <strong class="pill-title" id="wizard-step-2-pill-title" data-i18n="pill_step2_deployed">Cloudflare Worker Initial Deployment Complete</strong>
+                        </div>
+                        <button type="button" class="pill-edit-btn" data-action="toggle-step" data-step="2" data-i18n="btn_step_edit">View / Edit</button>
+                    </div>
+
+                    <!-- Step Body -->
+                    <div class="wizard-step-body" id="wizard-step-2-body">
+                        <div class="card-step-badge-row">
+                            <div class="card-step-title-group">
+                                <div class="card-step-badge">STEP 2</div>
+                                <h3 class="card-sub-heading" data-i18n="deploy_step2_title">Deploy Worker on Cloudflare</h3>
+                            </div>
+                            <button type="button" class="btn-step-fold hidden" id="wizard-step-2-fold-btn" data-action="toggle-step" data-step="2" data-i18n="btn_step_fold">Collapse ✕</button>
+                        </div>
+                        <p class="text-dim text-sm mb-3" data-i18n="deploy_step2_desc">Connect your ready nodeauth-byos repository in Cloudflare to complete the initial deployment.</p>
+
+                        <!-- Locked Notice -->
+                        <div class="step-locked-notice" id="cf-git-locked-notice">
+                            <svg class="shield-icon"><use href="#icon-lock"/></svg>
+                            <span data-i18n="deploy_step2_locked_hint">Please complete Step 1 (GitHub) to unlock deployment instructions.</span>
+                        </div>
+
+                        <!-- Git Deploy Guide & Action -->
+                        <div id="cf-git-guide-section" class="guide-substeps hidden">
+                            <!-- Graceful Fallback: shown only when auto-fork failed (e.g. token lacked public_repo) -->
+                            <div id="cf-git-manual-fork-notice" class="manual-fork-fallback hidden">
+                                <p class="text-xs" data-i18n="deploy_git_manual_fork_hint">Auto-fork did not complete (token may lack public_repo scope). Please fork manually before deploying on Cloudflare:</p>
+                                <a href="https://github.com/nodeauth/nodeauth-byos/fork" target="_blank" rel="noopener noreferrer" class="btn-action secondary text-xs mt-2">
+                                    <span data-i18n="deploy_git_manual_fork_btn">Fork nodeauth-byos Manually ↗</span>
+                                </a>
+                            </div>
+
+                            <div class="guide-step-block">
+                                <div class="guide-block-title" data-i18n="deploy_git_action_title">Connect GitHub Repo & Initial Deploy</div>
+                                <div class="guide-block-desc" data-i18n="deploy_git_action_desc">In Cloudflare, click <strong>Connect GitHub</strong>, select your <code>nodeauth-byos</code> repository, and click <strong>Deploy</strong>.</div>
+                                <a href="https://dash.cloudflare.com/?to=/:account/workers-and-pages/create" target="_blank" rel="noopener noreferrer" class="btn-action primary guide-ext-btn" id="btn-goto-cf-create">
+                                    <span data-i18n="deploy_git_btn_goto">Open Cloudflare Deploy Page ↗</span>
+                                </a>
+                            </div>
+
+                            <div class="step-guide-box mt-3">
+                                <div class="step-guide-header">
+                                    <span class="step-guide-icon">💡</span>
+                                    <span class="step-guide-title" data-i18n="deploy_git_guide_title">3-Step Setup Instructions (New Window)</span>
+                                </div>
+                                <div class="step-guide-items">
+                                    <div class="guide-item">
+                                        <span class="guide-num">1</span>
+                                        <div class="guide-text" data-i18n="deploy_git_guide_1">Click the blue button above to open the Cloudflare Workers &amp; Pages creation page;</div>
+                                    </div>
+                                    <div class="guide-item">
+                                        <span class="guide-num">2</span>
+                                        <div class="guide-text" data-i18n="deploy_git_guide_2">Click <strong>Connect GitHub</strong> (authorize if first time) and select <code>nodeauth-byos</code> from your repository list;</div>
+                                    </div>
+                                    <div class="guide-item">
+                                        <span class="guide-num">3</span>
+                                        <div class="guide-text" data-i18n="deploy_git_guide_3">Keep all settings as default, click <strong>Deploy</strong> at the bottom, and <strong>wait ~30–60s until deployment succeeds</strong> before returning here.</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="action-row align-left mt-3">
+                                <button type="button" class="btn-action cf-btn" id="btn-confirm-git-deploy" data-action="confirm-cf-git">
+                                    <svg class="btn-icon"><use href="#icon-check"/></svg>
+                                    <span data-i18n="deploy_git_btn_done">Deployment Succeeded on Cloudflare, Continue ➔</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Git Deployed Confirmed Banner -->
+                        <div id="cf-git-confirmed-section" class="connected-banner hidden">
+                            <div class="connected-user-info">
+                                <svg class="platform-icon text-success" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <div class="user-meta">
+                                    <div class="user-name-row">
+                                        <strong data-i18n="deploy_git_confirmed">Initial Worker deployment completed on Cloudflare</strong>
+                                        <span class="badge badge-connected" data-i18n="badge_ready">Ready ✓</span>
+                                    </div>
+                                    <div class="text-xs text-dim"><span data-i18n="step_target_repo">Synced Repository:</span> <code>nodeauth-byos</code></div>
+                                </div>
+                            </div>
+                            <div class="connected-actions">
+                                <button type="button" class="btn-action secondary text-xs" data-action="reopen-cf-git" data-i18n="deploy_git_reopen">Review Instructions</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wizard Step 3: Cloudflare Runtime & Storage (Credentials) -->
+                <div class="glass-card mb-4 wizard-step locked" id="wizard-step-3">
+                    <!-- Collapsed Pill View -->
+                    <div class="wizard-step-pill" id="wizard-step-3-pill" style="display: none;" data-action="toggle-step" data-step="3">
+                        <div class="pill-left">
+                            <span class="pill-badge">STEP 3</span>
+                            <span class="pill-check">✓</span>
+                            <strong class="pill-title" id="wizard-step-3-pill-title" data-i18n="pill_step3_authorized">Cloudflare Authorized: {name}</strong>
+                        </div>
+                        <button type="button" class="pill-edit-btn" data-action="toggle-step" data-step="3" data-i18n="btn_step_edit">View / Edit</button>
+                    </div>
+
+                    <!-- Step Body -->
+                    <div class="wizard-step-body" id="wizard-step-3-body">
+                        <div class="card-step-badge-row">
+                            <div class="card-step-title-group">
+                                <div class="card-step-badge">STEP 3</div>
+                                <h3 class="card-sub-heading" data-i18n="deploy_step3_title">Grant Cloudflare Access</h3>
+                            </div>
+                            <button type="button" class="btn-step-fold hidden" id="wizard-step-3-fold-btn" data-action="toggle-step" data-step="3" data-i18n="btn_step_fold">Collapse ✕</button>
+                        </div>
+                        <p class="text-dim text-sm mb-3" data-i18n="deploy_step3_desc">Provide your Cloudflare API Token so the wizard can automatically provision your cloud database and write configuration.</p>
+
+                        <!-- Locked Notice -->
+                        <div class="step-locked-notice" id="cf-locked-notice">
+                            <svg class="shield-icon"><use href="#icon-lock"/></svg>
+                            <span data-i18n="deploy_step3_locked_hint">Please complete Steps 1 and 2 to unlock Cloudflare access.</span>
+                        </div>
+
+                        <!-- Cloudflare Input Section: Sequential Guide (Token-First auto-derivation) -->
+                        <div id="cf-input-section" class="guide-substeps hidden">
+                            <!-- Substep 1: API Token Acquisition Action -->
+                            <div class="guide-step-block">
+                                <div class="guide-block-title" data-i18n="deploy_cf_step1_title">① Create Cloudflare API Token</div>
+                                <div class="guide-block-desc" data-i18n="deploy_cf_step1_desc">Keep the pre-filled defaults in the new window, scroll to the bottom and click <strong>Continue</strong>, then click <strong>Create Token</strong> to copy.</div>
+                                <a href="https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22workers_scripts%22%2C%22type%22%3A%22edit%22%7D%2C%7B%22key%22%3A%22d1%22%2C%22type%22%3A%22edit%22%7D%2C%7B%22key%22%3A%22account_settings%22%2C%22type%22%3A%22read%22%7D%2C%7B%22key%22%3A%22zone%22%2C%22type%22%3A%22read%22%7D%5D&name=NodeAuth+Deployer&accountId=*" target="_blank" rel="noopener noreferrer" class="btn-action cf-ext-btn guide-ext-btn">
+                                    <span data-i18n="deploy_cf_btn_goto">Create Token ↗</span>
+                                </a>
+                            </div>
+
+                            <!-- Substep 2: Fill API Token & Verify -->
+                            <div class="form-group mt-3">
+                                <label for="manual-cf-token" class="font-medium" data-i18n="deploy_cf_step2_label">② Paste API Token & Connect:</label>
+                                <input type="password" id="manual-cf-token" placeholder="Paste Cloudflare API Token..." data-placeholder="deploy_cf_token_ph" data-action-input="sync-cf-btn" data-action-enter="verify-cloudflare" autocomplete="off">
+                            </div>
+
+                            <div class="action-row align-left mt-3">
+                                <button type="button" class="btn-action cf-btn" id="btn-verify-cf" data-action="verify-cloudflare" disabled>
+                                    <svg class="btn-icon"><use href="#icon-cloudflare"/></svg>
+                                    <span data-i18n="deploy_cf_btn_verify">Verify & Connect Cloudflare</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Cloudflare Connected Pill -->
+                        <div id="cf-connected-section" class="connected-banner hidden">
+                            <div class="connected-user-info">
+                                <svg class="platform-icon cf-color"><use href="#icon-cloudflare"/></svg>
+                                <div class="user-meta">
+                                    <div class="user-name-row">
+                                        <strong id="cf-account-name" data-i18n="step_cf_primary_account">Primary Account</strong>
+                                        <span class="badge badge-connected" data-i18n="badge_verified">Verified ✓</span>
+                                    </div>
+                                    <div class="text-xs text-dim" id="cf-account-id-label">Account ID: ...</div>
+                                    <div class="text-xs text-dim" id="cf-worker-detected-label" data-i18n="step_worker_detecting">Service Instance: Detecting...</div>
+                                </div>
+                            </div>
+                            <div class="connected-actions">
+                                <button type="button" class="btn-action secondary text-xs" data-action="disconnect-cloudflare" data-i18n="btn_change_token">Change Token</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wizard Step 4: Public Access Domain Configuration -->
+                <div class="glass-card mb-4 wizard-step locked" id="wizard-step-4">
+                    <!-- Collapsed Pill View -->
+                    <div class="wizard-step-pill" id="wizard-step-4-pill" style="display: none;" data-action="toggle-step" data-step="4">
+                        <div class="pill-left">
+                            <span class="pill-badge">STEP 4</span>
+                            <span class="pill-check">✓</span>
+                            <strong class="pill-title" id="wizard-step-4-pill-title" data-i18n="pill_step4_domain_configured">Domain Configured: {domain}</strong>
+                        </div>
+                        <button type="button" class="pill-edit-btn" data-action="toggle-step" data-step="4" data-i18n="btn_step_edit">View / Edit</button>
+                    </div>
+
+                    <!-- Step Body -->
+                    <div class="wizard-step-body" id="wizard-step-4-body">
+                        <div class="card-step-badge-row">
+                            <div class="card-step-title-group">
+                                <div class="card-step-badge">STEP 4</div>
+                                <h3 class="card-sub-heading" data-i18n="deploy_step4_domain_title">Configure Access Domain</h3>
+                            </div>
+                            <button type="button" class="btn-step-fold hidden" id="wizard-step-4-fold-btn" data-action="toggle-step" data-step="4" data-i18n="btn_step_fold">Collapse ✕</button>
+                        </div>
+                        <p class="text-dim text-sm mb-3" data-i18n="deploy_step4_domain_desc">Determine your public website address. Custom domains with automated Cloudflare DNS & SSL are recommended, or use a free assigned subdomain.</p>
+
+                        <!-- Locked Notice -->
+                        <div class="step-locked-notice" id="domain-locked-notice">
+                            <svg class="shield-icon"><use href="#icon-lock"/></svg>
+                            <span data-i18n="deploy_step4_domain_locked_hint">Please complete the previous 3 steps to unlock domain configuration.</span>
+                        </div>
+
+                        <!-- Step 4 Active Content: Domain Selection -->
+                        <div id="domain-action-section" class="hidden">
+                            <div class="domain-config-box mt-1">
+                                <div class="radio-group mb-2">
+                                    <label class="domain-radio-label">
+                                        <input type="radio" name="domain-mode" value="custom" id="domain-mode-custom" checked data-action="change-domain-mode" data-mode="custom">
+                                        <div class="domain-radio-content">
+                                            <strong data-i18n="domain_mode_custom_title">Bind Custom Domain (Your Own Domain)</strong>
+                                            <span class="domain-radio-hint" data-i18n="domain_mode_custom_hint">Recommended for production. Domain must be hosted on your Cloudflare account. Automatically configures DNS routing and SSL.</span>
+                                        </div>
+                                    </label>
+                                    <label class="domain-radio-label mt-2">
+                                        <input type="radio" name="domain-mode" value="workers.dev" id="domain-mode-default" data-action="change-domain-mode" data-mode="workers.dev">
+                                        <div class="domain-radio-content">
+                                            <strong data-i18n="domain_mode_default_title">Cloudflare Default Subdomain (*.workers.dev)</strong>
+                                            <span class="domain-radio-hint" data-i18n="domain_mode_default_hint">Instant setup without owning a domain, automatically assigned for quick testing.</span>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div id="custom-domain-input-box" class="form-group mt-3">
+                                    <div class="custom-domain-compound-row">
+                                        <div class="domain-subdomain-field">
+                                            <label for="deploy-custom-subdomain" class="font-medium text-xs mb-1" data-i18n="deploy_custom_subdomain_label">Subdomain Prefix:</label>
+                                            <div class="input-with-dot">
+                                                <input type="text" id="deploy-custom-subdomain" value="2fa" placeholder="2fa" data-placeholder="deploy_custom_subdomain_ph" data-action-input="change-custom-domain" autocomplete="off" spellcheck="false">
+                                                <span class="domain-dot">.</span>
+                                            </div>
+                                        </div>
+                                        <div class="domain-root-field">
+                                            <label for="deploy-custom-root-domain" class="font-medium text-xs mb-1" data-i18n="deploy_custom_root_label">Select Root Domain:</label>
+                                            <select id="deploy-custom-root-domain" data-action="change-custom-domain" data-action-focus="load-zones">
+                                                <option value="" data-i18n="deploy_custom_root_ph">-- Select Root Domain --</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div id="custom-domain-preview-row" class="custom-domain-preview mt-2 hidden">
+                                        <span class="preview-label" data-i18n="deploy_custom_preview_label">Full Access URL:</span>
+                                        <code id="custom-domain-preview-val" class="preview-domain-code"></code>
+                                    </div>
+                                    <span class="field-hint" id="custom-domain-hint-text" data-i18n="deploy_custom_domain_hint">The wizard will automatically configure DNS routing for this subdomain under the selected root domain.</span>
+                                    <div id="custom-domain-status-msg" class="text-xs mt-1 hidden"></div>
+                                </div>
+                            </div>
+
+                            <div class="action-row align-left mt-3">
+                                <button type="button" class="btn-action primary" id="btn-confirm-domain-choice" data-action="confirm-domain">
+                                    <svg class="btn-icon"><use href="#icon-check"/></svg>
+                                    <span data-i18n="btn_confirm_domain">Confirm Domain & Continue ➔</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wizard Step 5: Provision D1 Database & Security Secrets -->
+                <div class="glass-card mb-4 wizard-step locked" id="wizard-step-5">
+                    <!-- Collapsed Pill View -->
+                    <div class="wizard-step-pill" id="wizard-step-5-pill" style="display: none;" data-action="toggle-step" data-step="5">
+                        <div class="pill-left">
+                            <span class="pill-badge">STEP 5</span>
+                            <span class="pill-check">✓</span>
+                            <strong class="pill-title" id="wizard-step-5-pill-title" data-i18n="pill_step5_ready">Database, Keys & Domain Configured</strong>
+                        </div>
+                        <button type="button" class="pill-edit-btn" data-action="toggle-step" data-step="5" data-i18n="btn_step_edit">View / Edit</button>
+                    </div>
+
+                    <!-- Step Body -->
+                    <div class="wizard-step-body" id="wizard-step-5-body">
+                        <div class="card-step-badge-row">
+                            <div class="card-step-title-group">
+                                <div class="card-step-badge">STEP 5</div>
+                                <h3 class="card-sub-heading" data-i18n="deploy_step5_title">Initialize Database & Service Config</h3>
+                            </div>
+                            <button type="button" class="btn-step-fold hidden" id="wizard-step-5-fold-btn" data-action="toggle-step" data-step="5" data-i18n="btn_step_fold">Collapse ✕</button>
+                        </div>
+                        <p class="text-dim text-sm mb-3" data-i18n="deploy_step5_desc">Click below to automatically create the cloud database, write encryption keys, and bind your access domain.</p>
+
+                        <!-- Locked Notice -->
+                        <div class="step-locked-notice" id="deploy-locked-notice">
+                            <svg class="shield-icon"><use href="#icon-lock"/></svg>
+                            <span data-i18n="deploy_step5_locked_hint">Please complete previous steps to unlock database provisioning.</span>
+                        </div>
+
+                        <!-- Step 5 Active Content -->
+                        <div id="deploy-action-section" class="hidden">
+                            <!-- Advanced Secrets Collapsible (Default Folded) -->
+                            <details class="advanced-secrets-details ui-collapsible mt-1">
+                                <summary class="advanced-secrets-summary">
+                                    <svg class="shield-icon text-success" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                    <span data-i18n="deploy_secrets_toggle">View auto-generated encryption keys (Advanced, optional)</span>
+                                </summary>
+                                <div class="keys-compact-box mt-3">
+                                    <div class="compact-key-item">
+                                        <div class="key-label-group">
+                                            <span class="key-name">ENCRYPTION_KEY</span>
+                                            <span class="key-desc" data-i18n="deploy_enc_key_desc">256-bit AES database encryption key</span>
+                                        </div>
+                                        <div class="key-value-group">
+                                            <code class="key-compact-code" id="deploy-enc-key"></code>
+                                            <button type="button" class="btn-copy-sm" data-action="copy" data-target="deploy-enc-key" data-i18n-title="btn_copy_tips">
+                                                <svg width="14" height="14" viewBox="0 0 24 24"><use href="#icon-copy"/></svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="compact-key-item mt-2">
+                                        <div class="key-label-group">
+                                            <span class="key-name">JWT_SECRET</span>
+                                            <span class="key-desc" data-i18n="deploy_jwt_key_desc">256-bit session signing secret</span>
+                                        </div>
+                                        <div class="key-value-group">
+                                            <code class="key-compact-code" id="deploy-jwt-secret"></code>
+                                            <button type="button" class="btn-copy-sm" data-action="copy" data-target="deploy-jwt-secret" data-i18n-title="btn_copy_tips">
+                                                <svg width="14" height="14" viewBox="0 0 24 24"><use href="#icon-copy"/></svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </details>
+
+                            <div id="deploy-reassurance-box" class="status-reassurance-box mt-4 hidden">
+                                <div class="status-reassurance-left">
+                                    <span class="status-reassurance-badge" data-i18n="status_reassurance_badge">Ready ✓</span>
+                                    <span id="deploy-reassurance-text" data-i18n="deploy_reassurance_hint">Cloud database and security secrets are active. If no changes are needed, click [Collapse ✕] at top right.</span>
+                                </div>
+                                <button type="button" class="btn-action secondary-subtle" id="btn-deploy-reassurance" data-action="start-deploy">
+                                    <span data-i18n="deploy_reassurance_btn">Rewrite Secrets</span>
+                                </button>
+                            </div>
+
+                            <div class="action-row align-left mt-4" id="deploy-action-row">
+                                <button type="button" class="btn-action primary" id="btn-deploy-start" data-action="start-deploy">
+                                    <span data-i18n="btn_start_deploy">Start Auto-Configuration</span>
+                                </button>
+                            </div>
+
+                            <!-- Live Pipeline Status -->
+                            <div id="deploy-pipeline-box" class="pipeline-box hidden mt-4">
+                                <div class="pipeline-header">
+                                    <span class="pipeline-title" data-i18n="pipeline_title">Automated Provisioning Progress</span>
+                                    <span class="pipeline-status-badge" id="pipeline-overall-status" data-i18n="pipeline_status_running">RUNNING</span>
+                                </div>
+                                <ul class="pipeline-steps" id="pipeline-steps-list">
+                                    <li class="step-item" id="step-keys">
+                                        <span class="step-dot"></span>
+                                        <span class="step-text" data-i18n="pipeline_step_keys">1. Verify client-side cryptographic keys & admin allowlist</span>
+                                    </li>
+                                    <li class="step-item" id="step-fork">
+                                        <span class="step-dot"></span>
+                                        <span class="step-text" data-i18n="pipeline_step_fork">2. Verify GitHub open-source repository (nodeauth-byos)</span>
+                                    </li>
+                                    <li class="step-item" id="step-d1">
+                                        <span class="step-dot"></span>
+                                        <span class="step-text" data-i18n="pipeline_step_d1">3. Auto-provision Cloudflare D1 database (nodeauth-db)</span>
+                                    </li>
+                                    <li class="step-item" id="step-worker">
+                                        <span class="step-dot"></span>
+                                        <span class="step-text" data-i18n="pipeline_step_worker">4. Bind database & inject encrypted configuration</span>
+                                    </li>
+                                    <li class="step-item" id="step-domain">
+                                        <span class="step-dot"></span>
+                                        <span class="step-text" data-i18n="pipeline_step_domain">5. Resolve and assign public domain & workers.dev route</span>
+                                    </li>
+                                </ul>
+
+                                <!-- Deployment Logs Console (Foldable Details) -->
+                                <details class="deploy-terminal-details mt-3" id="deploy-terminal-details">
+                                    <summary class="text-xs text-dim cursor-pointer" data-i18n="deploy_terminal_toggle" style="cursor: pointer; opacity: 0.8;">View detailed deployment logs (Optional)</summary>
+                                    <div class="deploy-terminal mt-2">
+                                        <pre id="deploy-terminal-output" data-i18n="deploy_terminal_idle">> Deployment engine ready, waiting for trigger...</pre>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wizard Step 6: Finalize Admin Allowlist & GitHub OAuth App -->
+                <div class="glass-card mb-4 wizard-step locked" id="wizard-step-6">
+                    <!-- Collapsed Pill View -->
+                    <div class="wizard-step-pill" id="wizard-step-6-pill" style="display: none;" data-action="toggle-step" data-step="6">
+                        <div class="pill-left">
+                            <span class="pill-badge">STEP 6</span>
+                            <span class="pill-check">✓</span>
+                            <strong class="pill-title" id="wizard-step-6-pill-title" data-i18n="pill_step6_ready">Admin Login Configured, All Ready</strong>
+                        </div>
+                        <button type="button" class="pill-edit-btn" data-action="toggle-step" data-step="6" data-i18n="btn_step_edit">View / Edit</button>
+                    </div>
+
+                    <!-- Step Body -->
+                    <div class="wizard-step-body" id="wizard-step-6-body">
+                        <div class="card-step-badge-row">
+                            <div class="card-step-title-group">
+                                <div class="card-step-badge">STEP 6</div>
+                                <h3 class="card-sub-heading" data-i18n="deploy_step6_title">Configure Admin Login</h3>
+                            </div>
+                            <button type="button" class="btn-step-fold hidden" id="wizard-step-6-fold-btn" data-action="toggle-step" data-step="6" data-i18n="btn_step_fold">Collapse ✕</button>
+                        </div>
+                        <p class="text-dim text-sm mb-3" data-i18n="deploy_step6_desc">Verify admin email, then get and configure GitHub login credentials.</p>
+
+                        <!-- Locked Notice -->
+                        <div class="step-locked-notice" id="oauth-locked-notice">
+                            <svg class="shield-icon"><use href="#icon-lock"/></svg>
+                            <span data-i18n="deploy_step6_locked_hint">Please complete database setup to unlock admin login configuration.</span>
+                        </div>
+
+                        <!-- Step 6 Active Content -->
+                        <div id="oauth-action-section" class="hidden">
+                            <!-- Admin Email Allowlist Field -->
+                            <div class="form-group mb-4">
+                                <label for="deploy-allowed-users" class="form-label font-semibold" data-i18n="deploy_email_label">Verify Admin Email</label>
+                                <input type="text" id="deploy-allowed-users" data-placeholder="deploy_email_ph" placeholder="admin@example.com" />
+                                <span class="field-hint" id="deploy-email-hint-text" data-i18n="deploy_email_hint">Auto-filled from your GitHub email. Use commas to allow multiple admins.</span>
+                            </div>
+
+                            <!-- Sequential Guide for OAuth Setup -->
+                            <div class="guide-substeps">
+                                <!-- GitHub OAuth App Registration & Secret Filling -->
+                                <div class="guide-step-block full-width">
+                                    <div class="guide-block-title" data-i18n="deploy_oauth_action_title">Create GitHub OAuth App</div>
+                                    <div class="guide-block-desc" data-i18n="deploy_oauth_action_desc">App fields are pre-filled—just submit.</div>
+                                    
+                                    <!-- Foldable manual params for edge cases -->
+                                    <details class="oauth-manual-details ui-collapsible mt-1">
+                                        <summary class="text-xs text-dim cursor-pointer" data-i18n="deploy_oauth_params_toggle">View pre-filled parameters (Fallback)</summary>
+                                        <div class="oauth-guide-params mt-2">
+                                            <div class="param-row">
+                                                <span class="param-label" data-i18n="deploy_oauth_homepage_label">Homepage URL:</span>
+                                                <code class="param-val" id="oauth-suggest-homepage">https://...</code>
+                                                <button type="button" class="btn-copy-sm" data-action="copy" data-target="oauth-suggest-homepage" data-i18n-title="btn_copy_tips">
+                                                    <svg width="14" height="14" viewBox="0 0 24 24"><use href="#icon-copy"/></svg>
+                                                </button>
+                                            </div>
+                                            <div class="param-row mt-1">
+                                                <span class="param-label" data-i18n="deploy_oauth_callback_label">Authorization callback URL:</span>
+                                                <code class="param-val" id="oauth-suggest-callback">https://.../oauth/callback</code>
+                                                <button type="button" class="btn-copy-sm" data-action="copy" data-target="oauth-suggest-callback" data-i18n-title="btn_copy_tips">
+                                                    <svg width="14" height="14" viewBox="0 0 24 24"><use href="#icon-copy"/></svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </details>
+
+                                    <a id="btn-open-gh-oauth-create" href="https://github.com/settings/applications/new" target="_blank" rel="noopener noreferrer" class="btn-action primary guide-ext-btn">
+                                        <span data-i18n="deploy_oauth_btn_goto">Create GitHub OAuth App ↗</span>
+                                    </a>
+
+                                    <!-- 3-Step Walkthrough Guide for Client ID & Client Secret (Aligned with Step 2 spec) -->
+                                    <div class="step-guide-box mt-3 full-width">
+                                        <div class="step-guide-header">
+                                            <span class="step-guide-icon">💡</span>
+                                            <span class="step-guide-title" data-i18n="deploy_oauth_guide_title">3-Step Guide to Get Client ID & Secret (New Window)</span>
+                                        </div>
+                                        <div class="step-guide-items">
+                                            <div class="guide-item">
+                                                <span class="guide-num">1</span>
+                                                <div class="guide-text" data-i18n="deploy_oauth_guide_1">Click the blue button above to open GitHub, scroll down, and click green <strong>Register application</strong>;</div>
+                                            </div>
+                                            <div class="guide-item">
+                                                <span class="guide-num">2</span>
+                                                <div class="guide-text" data-i18n="deploy_oauth_guide_2">On the app details page, copy the <strong>Client ID</strong> and paste it into the field below;</div>
+                                            </div>
+                                            <div class="guide-item">
+                                                <span class="guide-num">3</span>
+                                                <div class="guide-text" data-i18n="deploy_oauth_guide_3">Click <strong>Generate a new client secret</strong>, then paste the generated secret below.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Fill Client ID & Secret directly below guide -->
+                                    <div class="oauth-inputs-grid full-width mt-3">
+                                        <div class="form-group">
+                                            <label for="input-oauth-client-id" class="form-label" data-i18n="deploy_oauth_client_id_label">Client ID</label>
+                                            <input type="text" id="input-oauth-client-id" data-placeholder="deploy_oauth_client_id_ph" placeholder="e.g. Ov23li..." autocomplete="off" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="input-oauth-client-secret" class="form-label" data-i18n="deploy_oauth_client_secret_label">Client Secret</label>
+                                            <input type="password" id="input-oauth-client-secret" data-placeholder="deploy_oauth_client_secret_ph" placeholder="Paste the Client Secret generated on GitHub..." autocomplete="off" />
+                                        </div>
+                                    </div>
+
+                                    <div id="oauth-reassurance-box" class="status-reassurance-box mt-3 hidden">
+                                        <div class="status-reassurance-left">
+                                            <span class="status-reassurance-badge" data-i18n="status_reassurance_badge">Ready ✓</span>
+                                            <span id="oauth-reassurance-text" data-i18n="oauth_reassurance_hint">GitHub OAuth credentials are saved securely. If no changes are needed, click [Collapse ✕] at top right.</span>
+                                        </div>
+                                        <button type="button" class="btn-action secondary-subtle" id="btn-oauth-reassurance" data-action="sync-oauth">
+                                            <span data-i18n="oauth_reassurance_btn">Update Secrets</span>
+                                        </button>
+                                    </div>
+
+                                    <div class="action-row align-left mt-3" id="oauth-action-row">
+                                        <button type="button" class="btn-action primary" id="btn-sync-oauth-secrets" data-action="sync-oauth">
+                                            <span data-i18n="deploy_oauth_btn_save">Save & Complete Deployment</span>
+                                        </button>
+                                    </div>
+
+                                    <div id="oauth-sync-status" class="text-xs mt-3 hidden"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dedicated Full Deployment Completion Hero Card (Full pipeline ready standalone board) -->
+                <div id="wizard-celebration-hero" class="wizard-celebration-hero hidden mb-4">
+                    <div class="oauth-celebrate-card">
+                        <div class="celebrate-badge-row">
+                            <span class="celebrate-pill-badge" data-i18n="celebrate_badge">🎉 Deployment Complete</span>
+                        </div>
+                        <h3 class="celebrate-title" data-i18n="celebrate_title">Congratulations! Your NodeAuth is Live</h3>
+
+                        <div class="celebrate-domain-box mt-3 mb-4">
+                            <span class="live-dot-pulse"></span>
+                            <span class="text-xs text-dim" data-i18n="celebrate_domain_label">Public Access Domain:</span>
+                            <a id="celebrate-live-link" href="#" target="_blank" rel="noopener noreferrer" class="domain-live-link">
+                                <code id="celebrate-live-url">https://...</code>
+                            </a>
+                            <button type="button" class="btn-copy-sm" data-action="copy" data-target="celebrate-live-url" data-i18n-title="btn_copy_tips">
+                                <svg width="14" height="14" viewBox="0 0 24 24"><use href="#icon-copy"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="celebrate-actions-row">
+                            <a id="celebrate-launch-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-launch-hero">
+                                <span data-i18n="celebrate_btn_launch">🚀 Open NodeAuth ↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tool: Random Secret -->
+            <section id="tool-random" class="tool-section">
+                <div class="section-header">
+                    <h2 class="title-with-icon tool-title">
+                        <svg>
+                            <use href="#icon-random" />
+                        </svg>
+                        <span data-i18n="t1_title">Random Secret Generator</span>
+                    </h2>
+                    <p class="subtitle" data-i18n="t1_subtitle">Generate high-strength JWT_SECRET or ENCRYPTION_KEY.</p>
+                </div>
+
+                <div class="glass-card">
+                    <div class="form-group row">
+                        <label data-i18n="t1_length">Key Length:</label>
+                        <select id="random-length" class="custom-select" data-action="generate-random">
+                            <option value="32" data-i18n="t1_opt_32">32 Characters (256-bit)</option>
+                            <option value="64" selected data-i18n="t1_opt_64">64 Characters (512-bit)</option>
+                            <option value="128" data-i18n="t1_opt_128">128 Characters (1024-bit)</option>
+                        </select>
+                    </div>
+
+                    <label data-i18n="t1_label" class="mt-4">Generated Secure String:</label>
+                    <div class="output-area large-output">
+                        <code id="random-out"></code>
+                        <button type="button" class="btn-copy" data-action="copy" data-target="random-out" data-i18n-title="btn_copy_tips">
+                            <svg>
+                                <use href="#icon-copy" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="action-row">
+                        <button type="button" class="btn-action primary" data-action="generate-random"
+                            data-i18n="btn_regenerate">Regenerate</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tool: Base64 -->
+            <section id="tool-base64" class="tool-section">
+                <div class="section-header">
+                    <h2 class="title-with-icon tool-title">
+                        <svg>
+                            <use href="#icon-code" />
+                        </svg>
+                        <span data-i18n="t2_title">Base64 Encoder</span>
+                    </h2>
+                    <p class="subtitle" data-i18n="t2_subtitle">Encodes variables into base64: prefix format.</p>
+                </div>
+
+                <div class="glass-card split-layout">
+                    <div class="split-pane">
+                        <label for="b64-in" data-i18n="t2_label">Input Plaintext:</label>
+                        <textarea id="b64-in" class="editor-textarea" data-placeholder="t2_ph"
+                            placeholder="Enter environment variable..." data-action-input="encode-b64"></textarea>
+                    </div>
+                    <div class="split-pane">
+                        <label data-i18n="t2_out_label">Encoded Output:</label>
+                        <div class="output-area editor-output">
+                            <code id="b64-out"></code>
+                            <button type="button" class="btn-copy" data-action="copy" data-target="b64-out" data-i18n-title="btn_copy_tips">
+                                <svg>
+                                    <use href="#icon-copy" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tool: Hex -->
+            <section id="tool-hex" class="tool-section">
+                <div class="section-header">
+                    <h2 class="title-with-icon tool-title">
+                        <svg>
+                            <use href="#icon-hex" />
+                        </svg>
+                        <span data-i18n="t_hex_title">Hex Encoder</span>
+                    </h2>
+                    <p class="subtitle" data-i18n="t_hex_subtitle">Encodes sensitive values into hex: prefix format.</p>
+                </div>
+
+                <div class="glass-card split-layout">
+                    <div class="split-pane">
+                        <label for="hex-in" data-i18n="t2_label">Input Plaintext:</label>
+                        <textarea id="hex-in" class="editor-textarea" data-placeholder="t2_ph"
+                            placeholder="Enter environment variable..." data-action-input="encode-hex"></textarea>
+                    </div>
+                    <div class="split-pane">
+                        <label data-i18n="t2_out_label">Encoded Output:</label>
+                        <div class="output-area editor-output">
+                            <code id="hex-out"></code>
+                            <button type="button" class="btn-copy" data-action="copy" data-target="hex-out" data-i18n-title="btn_copy_tips">
+                                <svg>
+                                    <use href="#icon-copy" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tool: AES -->
+            <section id="tool-aes" class="tool-section">
+                <div class="section-header">
+                    <h2 class="title-with-icon tool-title">
+                        <svg>
+                            <use href="#icon-lock" />
+                        </svg>
+                        <span data-i18n="t3_title">AES Batch Encryptor</span>
+                    </h2>
+                    <p class="subtitle" data-i18n="t3_subtitle">Browser-local batch encryption for KEY=VALUE envs.</p>
+                </div>
+
+                <div class="glass-card">
+                    <div class="form-group">
+                        <label for="aes-secret" data-i18n="t3_secret_label">Root Key (Plaintext JWT_SECRET):</label>
+                        <input type="password" id="aes-secret" data-placeholder="t3_secret_ph"
+                            placeholder="Enter the generated secret...">
+                    </div>
+
+                    <details id="aes-legacy-license" class="advanced-options mt-4">
+                        <summary data-i18n="t3_license_toggle">Legacy Options (Optional: NODEAUTH_LICENSE)</summary>
+                        <div class="advanced-options-body">
+                            <div class="form-group">
+                                <label for="aes-license" data-i18n="t3_license_label">Legacy License Certificate (NODEAUTH_LICENSE, optional):</label>
+                                <input type="password" id="aes-license" data-placeholder="t3_license_ph"
+                                    placeholder="Leave empty for new deployments..." data-action-blur="save-license">
+                                <small class="hint" data-i18n="t3_license_hint">Only needed if your server sets NODEAUTH_LICENSE in env. Leave empty for new setups (do not enter NA-XXXX Pro keys). Saved locally on blur.</small>
+                            </div>
+                        </div>
+                    </details>
+
+                    <div class="form-group mt-4">
+                        <label for="aes-target" data-i18n="t3_target_label">Target Variables (Multi-line, KEY=VALUE supported):</label>
+                        <textarea id="aes-target" class="editor-textarea" rows="4" data-placeholder="t3_target_ph"
+                            placeholder="Example
+abc@example.com
+- OAUTH_GOOGLE_CLIENT_ID=357284972762-oogleusercontent.com"></textarea>
+                    </div>
+
+                    <div class="action-row align-left mt-4 mb-4">
+                        <button type="button" class="btn-action primary" id="btn-encrypt" data-action="encrypt-aes">
+                            <span data-i18n="btn_encrypt">Encrypt Now</span>
+                        </button>
+                    </div>
+
+                    <label data-i18n="t3_out_label">AES Output (aes:iv:tag:cipher):</label>
+                    <div class="output-area editor-output">
+                        <pre id="aes-out"><span class="placeholder-text" data-i18n="ready_status">Ready</span></pre>
+                        <button type="button" class="btn-copy" data-action="copy" data-target="aes-out" data-i18n-title="btn_copy_tips">
+                            <svg>
+                                <use href="#icon-copy" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Always-visible Overview & Security Summary -->
+            <section class="seo-overview" aria-labelledby="seo-overview-title">
+                <h2 id="seo-overview-title" class="seo-overview-title" data-i18n="seo_heading">Built for Fast NodeAuth BYOS Deployment</h2>
+                <p class="seo-overview-lead" data-i18n="seo_lead">Every key generation, encoding, and AES-256-GCM encryption runs strictly inside your browser via the Web Crypto API. No secrets or environment variables ever leave your device.</p>
+                <div class="seo-grid">
+                    <article class="seo-card">
+                        <h3 data-i18n="seo_c1_title">Random JWT & Encryption Secrets</h3>
+                        <p data-i18n="seo_c1_desc">Generate 256-bit, 512-bit, or 1024-bit cryptographically secure strings for JWT_SECRET and ENCRYPTION_KEY.</p>
+                    </article>
+                    <article class="seo-card">
+                        <h3 data-i18n="seo_c2_title">Base64 & Hex Env Encoding</h3>
+                        <p data-i18n="seo_c2_desc">Wrap multi-line or special-character environment values into base64: or hex: format compatible with NodeAuth Workers.</p>
+                    </article>
+                    <article class="seo-card">
+                        <h3 data-i18n="seo_c3_title">AES-256-GCM Batch Encryption</h3>
+                        <p data-i18n="seo_c3_desc">Encrypt multiple KEY=VALUE secrets in parallel using 100k-iteration PBKDF2 derivation and optional NODEAUTH_LICENSE Logic Lock.</p>
+                    </article>
+                    <article class="seo-card">
+                        <h3 data-i18n="seo_c4_title">Zero-Upload Browser Security</h3>
+                        <p data-i18n="seo_c4_desc">Pure client-side static toolkit with zero server transmission, ready for offline BYOS and Cloudflare Worker configuration.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Mobile Footer -->
+            <footer class="main-footer mobile-only">
+                <div class="links">
+                    <a href="https://nodeauth.io/" data-i18n-href="url_website" target="_blank" rel="noopener noreferrer">
+                        <span data-i18n="link_website">NodeAuth Home</span>
+                    </a>
+                    <a href="https://demo.nodeauth.io" target="_blank" rel="noopener noreferrer">
+                        <span data-i18n="link_demo">Online Demo</span>
+                    </a>
+                    <a href="https://license.nextmatrix.app/?product=nodeauth" target="_blank" rel="noopener noreferrer">
+                        <span data-i18n="link_license">License Center</span>
+                    </a>
+                    <a href="https://wiki.nodeauth.io/" data-i18n-href="url_wiki" target="_blank" rel="noopener noreferrer">
+                        <span data-i18n="link_wiki">Wiki Docs</span>
+                    </a>
+                    <a href="https://tools.nodeauth.io/" target="_blank" rel="noopener noreferrer">
+                        <span data-i18n="link_tools">Deployment Tools</span>
+                    </a>
+                </div>
+                <div class="copyright">© <span class="copyright-year"></span> NodeAuth. All rights reserved.</div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script type="module" src="/src/client/main.ts"></script>
+</body>
+
+</html>

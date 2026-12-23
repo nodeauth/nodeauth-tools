@@ -1,0 +1,10 @@
+/**
+ * NodeAuth Tools - Master Stylesheet
+ * 遵循 NextMatrix Partner 企业级设计系统规范
+ */
+
+@import "./variables.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./components.css";
+@import "./wizard.css";

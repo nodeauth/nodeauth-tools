@@ -1,0 +1,313 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    /* Prevent body scroll, use inner scrolling */
+}
+/* Forms */
+label {
+    display: block;
+    font-size: var(--nm-font-size-compact);
+    font-weight: 500;
+    color: var(--nm-text-main);
+    margin-bottom: 6px;
+}
+
+.mt-4 {
+    margin-top: 24px;
+}
+
+.mb-3 {
+    margin-bottom: 16px;
+}
+
+.mb-4 {
+    margin-bottom: 24px;
+}
+
+input:not([type="radio"]):not([type="checkbox"]),
+textarea,
+select {
+    width: 100%;
+    height: 40px;
+    background: var(--nm-bg-card);
+    border: 1px solid var(--nm-border-color);
+    border-radius: var(--nm-radius-base);
+    padding: 8px 14px;
+    color: var(--nm-text-main);
+    font-size: var(--nm-font-size-base);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    box-sizing: border-box;
+}
+
+textarea {
+    height: auto;
+    min-height: 80px;
+    padding: 10px 14px;
+}
+
+input:not([type="radio"]):not([type="checkbox"]):focus,
+textarea:focus,
+select:focus {
+    border-color: var(--nm-color-primary);
+    box-shadow: 0 0 0 3px rgba(52, 81, 178, 0.16);
+}
+
+[data-theme="dark"] input:not([type="radio"]):not([type="checkbox"]):focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus {
+    border-color: var(--nm-color-primary);
+    box-shadow: 0 0 0 3px rgba(91, 118, 220, 0.28);
+}
+
+/* Typography utilities */
+.text-xs {
+    font-size: var(--nm-font-size-xs);
+    line-height: var(--nm-line-height-normal);
+}
+
+.text-sm {
+    font-size: var(--nm-font-size-sm);
+    line-height: var(--nm-line-height-normal);
+}
+
+.text-dim {
+    color: var(--nm-text-muted);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--nm-text-placeholder);
+}
+
+.hint {
+    display: block;
+    margin-top: 6px;
+    font-size: var(--nm-font-size-sm);
+    color: var(--nm-text-muted);
+    line-height: 1.4;
+}
+
+.advanced-options {
+    border: 1px dashed var(--glass-border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    background: var(--input-bg);
+}
+
+.advanced-options summary {
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    user-select: none;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.advanced-options summary::-webkit-details-marker {
+    display: none;
+}
+
+.advanced-options summary::before {
+    content: '▸';
+    font-size: 0.75rem;
+    transition: transform 0.2s ease;
+}
+
+.advanced-options[open] summary::before {
+    transform: rotate(90deg);
+}
+
+.advanced-options summary:hover {
+    color: var(--text-main);
+}
+
+.advanced-options-body {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--glass-border);
+}
+
+
+
+.split-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.editor-textarea,
+.editor-output {
+    height: 300px;
+    resize: none;
+}
+
+/* Output Area */
+.output-area {
+    background: var(--output-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    position: relative;
+    overflow-y: auto;
+}
+
+.output-area code,
+.output-area pre {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--success);
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+.output-area .placeholder-text {
+    color: var(--text-dim);
+}
+
+.large-output {
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+}
+
+/* Buttons */
+.btn-copy {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background 0.2s;
+    backdrop-filter: blur(4px);
+}
+
+.btn-copy:hover {
+    background: var(--primary);
+}
+
+.btn-copy svg {
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+}
+
+.action-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.action-row.align-left {
+    justify-content: flex-start;
+}
+
+.btn-action {
+    height: 38px;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: var(--nm-radius-base);
+    font-size: var(--nm-font-size-base);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.btn-action.primary {
+    background: var(--nm-color-primary);
+    color: #ffffff;
+    border-color: var(--nm-color-primary);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.btn-action.primary:hover {
+    background: var(--nm-color-primary-hover);
+    border-color: var(--nm-color-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(52, 81, 178, 0.22);
+}
+
+.btn-action.primary:active {
+    transform: translateY(0);
+}
+
+.btn-action.secondary {
+    background: var(--nm-bg-card);
+    border: 1px solid var(--nm-border-color);
+    color: var(--nm-text-regular);
+    box-shadow: var(--nm-shadow-sm);
+}
+
+.btn-action.secondary:hover {
+    background: var(--nm-bg-subtle);
+    border-color: #cbd5e1;
+    color: var(--nm-text-main);
+    transform: translateY(-1px);
+}
+
+[data-theme="dark"] .btn-action.secondary:hover {
+    background: #27272a;
+    border-color: #3f3f46;
+    color: #ffffff;
+}
+
+.btn-action.secondary:active {
+    transform: translateY(0);
+}
+
+/* Standardized Disabled Button */
+button.btn-action:disabled,
+button.btn-action[disabled] {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #94a3b8;
+    cursor: not-allowed;
+    pointer-events: none;
+    transform: none;
+    box-shadow: none;
+    opacity: 1;
+    filter: none;
+}
+
+button.btn-action.is-loading {
+    cursor: wait;
+    opacity: 0.75;
+}
+
+[data-theme="dark"] button.btn-action:disabled,
+[data-theme="dark"] button.btn-action[disabled] {
+    background: #27272a;
+    border-color: #27272a;
+    color: #71717a;
+}
+

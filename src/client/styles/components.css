@@ -1,0 +1,224 @@
+/* Glass Card & Workspace Cards */
+.glass-card {
+    background: var(--nm-bg-card);
+    border: 1px solid var(--nm-border-color);
+    border-radius: var(--nm-radius-card);
+    padding: 24px 28px;
+    box-shadow: var(--nm-shadow-sm);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Toast Notifications */
+.toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 9999;
+}
+
+.toast {
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    color: var(--text-main);
+    font-size: 0.9rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.toast.success {
+    border-left: 4px solid var(--success);
+}
+
+.toast.error {
+    border-left: 4px solid var(--error);
+}
+
+.toast.info {
+    border-left: 4px solid var(--accent);
+}
+
+.toast.toast-leaving {
+    animation: slideOut 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* Always-visible Overview & Security Summary */
+.seo-overview {
+    max-width: 1000px;
+    margin: 40px auto 0;
+    padding-top: 32px;
+    border-top: 1px solid var(--glass-border);
+}
+
+.seo-overview-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 8px;
+}
+
+.seo-overview-lead {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.seo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.seo-card {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+}
+
+.seo-card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+
+.seo-card p {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.55;
+}
+
+/* ==========================================================================
+   Design System UI Primitives (NextMatrix Aligned)
+   ========================================================================== */
+
+/* 1. 通用状态横幅组件 (用于连接状态、就绪安心条、提示栏) */
+.ui-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--nm-bg-card);
+    border: 1px solid var(--nm-border-color);
+    border-radius: var(--nm-radius-base);
+    transition: all 0.2s ease;
+}
+
+.ui-banner--subtle {
+    background: var(--nm-bg-subtle);
+}
+
+.ui-banner--info {
+    background: rgba(52, 81, 178, 0.05);
+    border-color: rgba(52, 81, 178, 0.22);
+}
+
+/* 2. 通用步骤数字指示圆球 */
+.ui-step-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: var(--nm-radius-pill);
+    background: var(--nm-color-primary-light);
+    color: var(--nm-color-primary);
+    font-size: var(--nm-font-size-xs);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* 3. 通用无边框纯净折叠器 */
+.ui-collapsible {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.ui-collapsible > summary {
+    cursor: pointer;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--nm-font-size-sm);
+    color: var(--nm-text-muted);
+    transition: color 0.15s ease;
+}
+
+.ui-collapsible > summary:hover {
+    color: var(--nm-text-main);
+}
+
+/* 4. 通用幽灵药丸轻量按钮 */
+.ui-btn-pill {
+    background: transparent;
+    border: 1px solid var(--nm-border-color);
+    color: var(--nm-text-muted);
+    font-size: var(--nm-font-size-compact);
+    padding: 4px 12px;
+    border-radius: var(--nm-radius-pill);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    user-select: none;
+    text-decoration: none;
+}
+
+.ui-btn-pill:hover {
+    color: var(--nm-color-primary);
+    border-color: var(--nm-color-primary);
+    background: var(--nm-bg-subtle);
+}
+
+/* 5. 按钮内图标旋转动画 (Loading Spinner) */
+.btn-icon.spinning {
+    animation: nmBtnSpin 0.8s linear infinite;
+    transform-origin: center;
+    fill: none !important;
+    stroke: currentColor !important;
+}
+
+@keyframes nmBtnSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+

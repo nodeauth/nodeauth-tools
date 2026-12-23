@@ -1,0 +1,143 @@
+:root {
+    /* ==========================================================================
+       NextMatrix Aligned Design Tokens & System Contract (Dark Default - Zinc 950)
+       ========================================================================== */
+
+    /* 1. NextMatrix Semantic Brand Colors (NodeAuth Indigo) */
+    --nm-color-primary: #5b76dc;
+    --nm-color-primary-hover: #6e87e6;
+    --nm-color-primary-light: rgba(91, 118, 220, 0.16);
+    --nm-color-success: #22c55e;
+    --nm-color-success-light: rgba(34, 197, 94, 0.15);
+    --nm-color-warning: #f59e0b;
+    --nm-color-warning-light: rgba(245, 158, 11, 0.15);
+    --nm-color-danger: #ef4444;
+    --nm-color-danger-light: rgba(239, 68, 68, 0.15);
+
+    /* 2. NextMatrix Surface & Background Tokens (Zinc 950 / 900 / 800) */
+    --nm-bg-page: #09090b;
+    --nm-bg-card: #18181b;
+    --nm-bg-subtle: #27272a;
+    --nm-bg-hover: #27272a;
+
+    /* 3. NextMatrix Text Hierarchy Tokens */
+    --nm-text-main: #fafafa;
+    --nm-text-regular: #e4e4e7;
+    --nm-text-muted: #a1a1aa;
+    --nm-text-placeholder: #71717a;
+
+    /* 4. NextMatrix Border & Radius Tokens */
+    --nm-border-color: #27272a;
+    --nm-border-color-subtle: rgba(255, 255, 255, 0.08);
+    --nm-radius-card: 12px;
+    --nm-radius-base: 8px;
+    --nm-radius-sm: 6px;
+    --nm-radius-pill: 999px;
+
+    /* 5. NextMatrix Elevation & Shadows */
+    --nm-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --nm-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --nm-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+    /* 6. NextMatrix 8 级标准字号体系 (Typography Scale) */
+    --nm-font-size-xs: 11px;
+    --nm-font-size-sm: 12px;
+    --nm-font-size-compact: 13px;
+    --nm-font-size-base: 14px;
+    --nm-font-size-lg: 16px;
+    --nm-font-size-xl: 18px;
+    --nm-font-size-2xl: 20px;
+    --nm-font-size-3xl: 24px;
+    --nm-font-size-display: 28px;
+
+    /* Backward Compatible Legacy Variable Bindings */
+    --bg-base: var(--nm-bg-page);
+    --bg-sidebar: #121215;
+    --bg-card: var(--nm-bg-card);
+    --primary: var(--nm-color-primary);
+    --primary-hover: var(--nm-color-primary-hover);
+    --primary-text: #7a93ee;
+    --accent: #38bdf8;
+    --text-main: var(--nm-text-main);
+    --text-dim: var(--nm-text-muted);
+    --success: var(--nm-color-success);
+    --error: var(--nm-color-danger);
+    --warning: var(--nm-color-warning);
+    --glass-border: var(--nm-border-color);
+    --input-bg: #141417;
+    --output-bg: #101012;
+    --glow: rgba(91, 118, 220, 0.2);
+    --nav-active-bg: rgba(91, 118, 220, 0.14);
+    --nav-active-border: rgba(91, 118, 220, 0.34);
+    --bg-sidebar-mobile: rgba(18, 18, 21, 0.92);
+
+    /* Metrics */
+    --sidebar-width: 280px;
+    --radius-lg: var(--nm-radius-card);
+    --radius-md: var(--nm-radius-base);
+    --radius-sm: var(--nm-radius-sm);
+
+    /* Typography */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', SFMono-Regular, Consolas, Menlo, monospace;
+    --nm-line-height-normal: 1.5;
+}
+
+[data-theme="light"] {
+    /* 1. NextMatrix Semantic Brand Colors in Light Mode (NodeAuth Brand Indigo) */
+    --nm-color-primary: #3451b2;
+    --nm-color-primary-hover: #254099;
+    --nm-color-primary-light: rgba(52, 81, 178, 0.09);
+    --nm-color-success: #16a34a;
+    --nm-color-success-light: #dcfce7;
+    --nm-color-warning: #d97706;
+    --nm-color-warning-light: #fef3c7;
+    --nm-color-danger: #dc2626;
+    --nm-color-danger-light: #fee2e2;
+
+    /* 2. NextMatrix Surface & Background Tokens in Light Mode */
+    --nm-bg-page: #f8fafc;
+    --nm-bg-card: #ffffff;
+    --nm-bg-subtle: #f1f5f9;
+    --nm-bg-hover: #f1f5f9;
+
+    /* 3. NextMatrix Text Hierarchy Tokens in Light Mode */
+    --nm-text-main: #0f172a;
+    --nm-text-regular: #334155;
+    --nm-text-muted: #64748b;
+    --nm-text-placeholder: #94a3b8;
+
+    /* 4. NextMatrix Border Tokens in Light Mode */
+    --nm-border-color: #e2e8f0;
+    --nm-border-color-subtle: rgba(0, 0, 0, 0.06);
+
+    /* 5. NextMatrix Elevation in Light Mode */
+    --nm-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --nm-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    --nm-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+
+    /* Backward Compatible Legacy Bindings in Light Mode */
+    --bg-base: var(--nm-bg-page);
+    --bg-sidebar: #ffffff;
+    --bg-card: var(--nm-bg-card);
+    --primary: var(--nm-color-primary);
+    --primary-hover: var(--nm-color-primary-hover);
+    --primary-text: var(--nm-color-primary);
+    --text-main: var(--nm-text-main);
+    --text-dim: var(--nm-text-muted);
+    --glass-border: var(--nm-border-color);
+    --input-bg: #ffffff;
+    --output-bg: #f1f5f9;
+    --glow: rgba(52, 81, 178, 0.1);
+    --nav-active-bg: rgba(52, 81, 178, 0.09);
+    --nav-active-border: rgba(52, 81, 178, 0.28);
+    --bg-sidebar-mobile: rgba(255, 255, 255, 0.92);
+}
+
+[data-theme="light"] .logo {
+    filter: drop-shadow(0 0 10px var(--glow));
+}
+
+[data-theme="light"] .nav-item.active {
+    color: var(--primary-text);
+}
