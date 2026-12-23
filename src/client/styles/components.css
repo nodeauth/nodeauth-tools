@@ -221,4 +221,19 @@
     to { transform: rotate(360deg); }
 }
 
+@media (max-width: 900px) {
+    .glass-card {
+        padding: 20px 16px;
+    }
+
+    .seo-overview {
+        margin-top: 28px;
+        padding-top: 24px;
+    }
+
+    .seo-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 

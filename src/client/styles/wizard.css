@@ -48,6 +48,8 @@
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
+    min-width: 0;
+    flex: 1;
 }
 .card-step-title-group .card-sub-heading { margin-bottom: 0; }
 .card-sub-heading {
@@ -60,8 +62,7 @@
 /* Common Step Badges */
 .card-step-badge,
 .pill-badge,
-.pipeline-status-badge,
-.status-reassurance-badge {
+.pipeline-status-badge {
     display: inline-flex;
     align-items: center;
     font-size: var(--nm-font-size-xs);
@@ -72,6 +73,7 @@
     color: var(--nm-color-primary);
     line-height: 1.4;
     white-space: nowrap;
+    flex-shrink: 0;
     letter-spacing: 0.5px;
     text-transform: uppercase;
 }
@@ -79,15 +81,10 @@
     border: 1px solid rgba(52, 81, 178, 0.25);
     margin-bottom: 0;
 }
-.status-reassurance-badge {
-    background: var(--nm-color-success-light);
-    color: var(--nm-color-success);
-}
 
 /* Common Lightweight Ghost Pill Buttons */
 .btn-step-fold,
-.wizard-step-pill .pill-edit-btn,
-.btn-action.secondary-subtle {
+.wizard-step-pill .pill-edit-btn {
     background: transparent;
     border: 1px solid var(--nm-border-color);
     color: var(--nm-text-muted);
@@ -101,21 +98,15 @@
     align-items: center;
     justify-content: center;
     gap: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
     text-decoration: none;
 }
 .btn-step-fold:hover,
-.wizard-step-pill .pill-edit-btn:hover,
-.btn-action.secondary-subtle:hover {
+.wizard-step-pill .pill-edit-btn:hover {
     color: var(--nm-color-primary);
     border-color: var(--nm-color-primary);
     background: var(--nm-bg-subtle);
-}
-.btn-action.secondary-subtle {
-    padding: 6px 14px;
-    font-weight: 500;
-    box-shadow: none;
-    white-space: nowrap;
-    flex-shrink: 0;
 }
 
 /* --- 2. Step Collapsed Pill View --- */
@@ -123,22 +114,29 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
     width: 100%;
 }
 .wizard-step-pill .pill-left {
     display: flex;
     align-items: center;
     gap: 12px;
+    min-width: 0;
+    flex: 1;
 }
 .wizard-step-pill .pill-check {
     color: var(--nm-color-success);
     font-weight: 700;
     font-size: 1rem;
+    flex-shrink: 0;
 }
 .wizard-step-pill .pill-title {
     font-size: 0.92rem;
     color: var(--nm-text-main);
     font-weight: 600;
+    line-height: 1.4;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 /* --- 3. Connected Identity Banner & Notice --- */
@@ -146,21 +144,34 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
     padding: 12px 16px;
     background: var(--nm-bg-card);
     border: 1px solid var(--nm-border-color);
     border-radius: var(--nm-radius-base);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.connected-user-info { display: flex; align-items: center; gap: 12px; }
+.connected-user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+}
 .connected-banner .user-meta {
     flex: 1;
-    overflow: hidden;
+    min-width: 0;
+    overflow-wrap: anywhere;
     display: flex;
     flex-direction: column;
     gap: 3px;
 }
-.user-name-row { display: flex; align-items: center; gap: 8px; }
+.user-name-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
 .user-name-row strong {
     font-size: var(--nm-font-size-base);
     font-weight: 600;
@@ -174,13 +185,28 @@
     line-height: 1.4;
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 4px;
+}
+.connected-actions {
+    flex-shrink: 0;
 }
 .user-avatar {
     width: 32px;
     height: 32px;
     border-radius: 50%;
     border: 1px solid var(--nm-border-color);
+    flex-shrink: 0;
+}
+.platform-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: block;
+}
+.platform-icon.cf-color {
+    width: 32px;
+    height: 32px;
 }
 .user-name {
     font-size: 0.88rem;
@@ -190,13 +216,20 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
-.badge {
+.badge,
+.status-reassurance-badge {
+    display: inline-flex;
+    align-items: center;
     font-size: var(--nm-font-size-xs);
     font-weight: 600;
     padding: 3px 8px;
     border-radius: var(--nm-radius-pill);
+    line-height: 1.4;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
-.badge-connected {
+.badge-connected,
+.status-reassurance-badge {
     background: var(--nm-color-success-light);
     color: var(--nm-color-success);
     border: 1px solid rgba(34, 197, 94, 0.25);
@@ -291,12 +324,17 @@
     border: 1px dashed rgba(52, 81, 178, 0.3);
     border-radius: var(--nm-radius-base);
 }
+.preview-label {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
 .preview-domain-code {
     font-size: var(--nm-font-size-compact);
     font-weight: 600;
     color: var(--nm-color-primary);
     background: transparent !important;
     padding: 0 !important;
+    word-break: break-all;
 }
 .domain-status-valid,
 .domain-status-invalid {
@@ -305,12 +343,6 @@
 }
 .domain-status-valid { color: var(--nm-color-success); }
 .domain-status-invalid { color: var(--nm-color-danger); }
-@media (max-width: 640px) {
-    .custom-domain-compound-row { flex-direction: column; gap: 8px; }
-    .domain-subdomain-field { width: 100%; flex: auto; }
-    .status-reassurance-box { flex-direction: column; align-items: flex-start; gap: 10px; }
-    .btn-action.secondary-subtle { width: 100%; justify-content: center; }
-}
 
 /* --- 5. Step 5: D1 Database Pipeline, Compact Keys & Terminal --- */
 .advanced-secrets-details,
@@ -604,31 +636,42 @@
 }
 .guide-ext-btn:active { transform: translateY(0); }
 
-
-
-@media (max-width: 640px) {
-    .guide-ext-btn { width: 100%; text-align: center; justify-content: center; }
-}
-
 .status-reassurance-box {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     padding: 12px 16px;
-    background: var(--nm-color-primary-light);
-    border: 1px solid rgba(52, 81, 178, 0.2);
+    background: var(--nm-bg-card);
+    border: 1px solid var(--nm-border-color);
     border-radius: var(--nm-radius-base);
     width: 100%;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .status-reassurance-left {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     font-size: var(--nm-font-size-compact);
     color: var(--nm-text-muted);
     flex: 1;
+    min-width: 0;
     line-height: 1.5;
+}
+.status-reassurance-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+.status-reassurance-title {
+    font-size: var(--nm-font-size-base);
+    font-weight: 600;
+    color: var(--nm-text-main);
+    line-height: 1.4;
+}
+.status-reassurance-box .btn-action {
+    flex-shrink: 0;
 }
 
 /* --- 8. Launch Celebration Hero & Shared Atoms --- */
@@ -671,10 +714,26 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
+    max-width: 100%;
     background: var(--nm-bg-subtle);
     border: 1px solid var(--nm-border-color);
     border-radius: var(--nm-radius-base);
     padding: 8px 16px;
+}
+.celebrate-domain-box .text-dim {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.domain-live-link {
+    color: var(--nm-color-primary);
+    font-family: var(--font-mono);
+    font-size: var(--nm-font-size-compact);
+    font-weight: 600;
+    text-decoration: none;
+    word-break: break-all;
+}
+.domain-live-link:hover {
+    text-decoration: underline;
 }
 .celebrate-actions-row {
     margin-top: 18px;
@@ -690,6 +749,7 @@
     box-shadow: 0 0 8px var(--nm-color-success);
     animation: pulse 1.5s infinite;
     display: inline-block;
+    flex-shrink: 0;
 }
 .btn-launch-hero {
     display: inline-flex;
@@ -795,4 +855,131 @@
     background: var(--nm-color-warning-light);
     color: var(--nm-text-main);
     margin-bottom: 12px;
+}
+
+/* --- 9. Mobile Responsive Overrides --- */
+@media (max-width: 640px) {
+    .wizard-step {
+        padding: 18px 16px;
+    }
+    .wizard-step.is-collapsed {
+        padding: 12px 14px;
+    }
+    .card-step-badge-row {
+        align-items: flex-start;
+        gap: 8px;
+    }
+    .card-step-title-group {
+        gap: 8px;
+    }
+    .card-sub-heading {
+        font-size: 1rem;
+    }
+    .wizard-step-pill {
+        gap: 8px;
+    }
+    .wizard-step-pill .pill-left {
+        gap: 8px;
+    }
+    .wizard-step-pill .pill-title {
+        font-size: 0.85rem;
+    }
+    .wizard-step-pill .pill-edit-btn,
+    .btn-step-fold {
+        padding: 4px 10px;
+        font-size: var(--nm-font-size-xs);
+    }
+
+    /* Connected completed banners (Step 1, 3) */
+    .connected-banner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 14px;
+    }
+    .connected-user-info {
+        align-items: flex-start;
+    }
+    .connected-actions {
+        width: 100%;
+    }
+    .connected-actions .btn-action {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Step 4 domain inputs & preview */
+    .custom-domain-compound-row {
+        flex-direction: column;
+        gap: 8px;
+    }
+    .domain-subdomain-field {
+        width: 100%;
+        flex: auto;
+    }
+    .custom-domain-preview {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 10px 12px;
+    }
+
+    /* Step 2, 5 & 6 ready confirmation cards & collapsible details */
+    .status-reassurance-box {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 14px;
+    }
+    .status-reassurance-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    .status-reassurance-box .btn-action,
+    .guide-ext-btn {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+    .compact-key-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+    .key-label-group {
+        min-width: 0;
+    }
+    .key-value-group {
+        justify-content: space-between;
+    }
+    .param-row {
+        flex-wrap: wrap;
+    }
+    .param-label {
+        min-width: 0;
+        width: 100%;
+    }
+
+    /* Step 7 celebration card */
+    .oauth-celebrate-card {
+        padding: 24px 16px;
+    }
+    .celebrate-title {
+        font-size: 1.15rem;
+    }
+    .celebrate-domain-box {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        padding: 12px 14px;
+        gap: 6px 8px;
+    }
+    .celebrate-domain-box .domain-live-link {
+        max-width: calc(100% - 36px);
+    }
+    .btn-launch-hero {
+        width: 100%;
+        padding: 12px 20px;
+    }
 }

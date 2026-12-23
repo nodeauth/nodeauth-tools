@@ -520,20 +520,15 @@
                         </div>
 
                         <!-- Git Deployed Confirmed Banner -->
-                        <div id="cf-git-confirmed-section" class="connected-banner hidden">
-                            <div class="connected-user-info">
-                                <svg class="platform-icon text-success" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                <div class="user-meta">
-                                    <div class="user-name-row">
-                                        <strong data-i18n="deploy_git_confirmed">Initial Worker deployment completed on Cloudflare</strong>
-                                        <span class="badge badge-connected" data-i18n="badge_ready">Ready ✓</span>
-                                    </div>
+                        <div id="cf-git-confirmed-section" class="status-reassurance-box hidden">
+                            <div class="status-reassurance-left">
+                                <span class="status-reassurance-badge" data-i18n="badge_ready">Ready ✓</span>
+                                <div class="status-reassurance-content">
+                                    <strong class="status-reassurance-title" data-i18n="deploy_git_confirmed">Initial Worker deployment completed on Cloudflare</strong>
                                     <div class="text-xs text-dim"><span data-i18n="step_target_repo">Synced Repository:</span> <code>nodeauth-byos</code></div>
                                 </div>
                             </div>
-                            <div class="connected-actions">
-                                <button type="button" class="btn-action secondary text-xs" data-action="reopen-cf-git" data-i18n="deploy_git_reopen">Review Instructions</button>
-                            </div>
+                            <button type="button" class="btn-action secondary text-xs" data-action="reopen-cf-git" data-i18n="deploy_git_reopen">Review Instructions</button>
                         </div>
                     </div>
                 </div>
@@ -766,7 +761,7 @@
                                     <span class="status-reassurance-badge" data-i18n="status_reassurance_badge">Ready ✓</span>
                                     <span id="deploy-reassurance-text" data-i18n="deploy_reassurance_hint">Cloud database and security secrets are active. If no changes are needed, click [Collapse ✕] at top right.</span>
                                 </div>
-                                <button type="button" class="btn-action secondary-subtle" id="btn-deploy-reassurance" data-action="start-deploy">
+                                <button type="button" class="btn-action secondary text-xs" id="btn-deploy-reassurance" data-action="start-deploy">
                                     <span data-i18n="deploy_reassurance_btn">Rewrite Secrets</span>
                                 </button>
                             </div>
@@ -927,7 +922,7 @@
                                             <span class="status-reassurance-badge" data-i18n="status_reassurance_badge">Ready ✓</span>
                                             <span id="oauth-reassurance-text" data-i18n="oauth_reassurance_hint">GitHub OAuth credentials are saved securely. If no changes are needed, click [Collapse ✕] at top right.</span>
                                         </div>
-                                        <button type="button" class="btn-action secondary-subtle" id="btn-oauth-reassurance" data-action="sync-oauth">
+                                        <button type="button" class="btn-action secondary text-xs" id="btn-oauth-reassurance" data-action="sync-oauth">
                                             <span data-i18n="oauth_reassurance_btn">Update Secrets</span>
                                         </button>
                                     </div>
