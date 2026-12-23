@@ -77,7 +77,7 @@ function localizeToChinese(response: Response): Response {
         .on('meta[property="og:description"], meta[name="twitter:description"]', setMetaAttr('content', ZH_DESCRIPTION))
         .on('script#ld-json', {
             element(el) {
-                el.setInnerContent(JSON.stringify(ZH_LD_JSON));
+                el.setInnerContent(JSON.stringify(ZH_LD_JSON).replace(/</g, '\\u003c'));
             },
         })
         .on('[data-i18n]', {

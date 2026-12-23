@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import * as fs from 'fs';
 import * as path from 'path';
-import { ZH_I18N } from '@/shared/i18n/zh';
+import { ZH_I18N, ZH_LD_JSON } from '@/shared/i18n/zh';
 import { EN_I18N } from '@/shared/i18n/en';
 import { applyLang } from '@/client/core/i18n';
 
@@ -98,6 +98,28 @@ describe('i18n comprehensive audit', () => {
         it('should hydrate DOM when force is true even if lang matches', () => {
             applyLang(true);
             expect(document.getElementById('test-i18n')?.innerHTML).toBe(EN_I18N.nav_random);
+        });
+    });
+
+    describe('JSON-LD @graph entity alignment', () => {
+        it('should align EN index.html and ZH_LD_JSON with shared NextMatrix and NodeAuth @id anchors', () => {
+            const htmlPath = path.resolve(__dirname, '../../index.html');
+            const html = fs.readFileSync(htmlPath, 'utf-8');
+            const match = html.match(/<script id="ld-json" type="application\/ld\+json">([\s\S]*?)<\/script>/);
+            expect(match, 'index.html must contain #ld-json script').not.toBeNull();
+
+            const enJsonLd = JSON.parse(match![1]);
+            for (const doc of [enJsonLd, ZH_LD_JSON]) {
+                expect(doc['@context']).toBe('https://schema.org');
+                expect(Array.isArray(doc['@graph'])).toBe(true);
+                const ids = doc['@graph'].map((node: any) => node['@id']);
+                expect(ids).toContain('https://nextmatrix.app/#organization');
+                expect(ids).toContain('https://tools.nodeauth.io/#website');
+                expect(ids).toContain('https://tools.nodeauth.io/#webapp');
+                const webApp = doc['@graph'].find((n: any) => n['@type'] === 'WebApplication');
+                expect(webApp?.isRelatedTo?.['@id']).toBe('https://nodeauth.io/#software');
+                expect(webApp?.publisher?.['@id']).toBe('https://nextmatrix.app/#organization');
+            }
         });
     });
 });

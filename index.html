@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="NodeAuth BYOS Deploy Helper. Free browser-local toolkit for Cloudflare Worker and self-hosted deployments: generate JWT secrets, encode Base64/Hex, and batch encrypt AES-256-GCM env variables.">
+        content="NodeAuth BYOS Deploy Helper. 3-minute Cloudflare Workers deploy wizard plus browser-local secret generation, Base64/Hex encoding, and AES-256-GCM env encryption for Workers and Docker.">
     <title data-i18n="page_title">NodeAuth BYOS Deploy Helper</title>
     <link rel="canonical" href="https://tools.nodeauth.io/">
     <link rel="alternate" hreflang="en" href="https://tools.nodeauth.io/">
@@ -16,50 +16,110 @@
     <link rel="stylesheet" href="/src/client/styles/style.css">
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="NodeAuth">
+    <meta property="og:site_name" content="NodeAuth Tools">
     <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://tools.nodeauth.io/">
     <meta property="og:title" content="NodeAuth BYOS Deploy Helper">
     <meta property="og:description"
-        content="Free browser-local toolkit for Cloudflare Worker and BYOS deployments: generate JWT secrets, encode Base64/Hex, and batch encrypt AES-256-GCM env variables.">
+        content="3-minute Cloudflare Workers deploy wizard plus browser-local secret generation, Base64/Hex encoding, and AES-256-GCM env encryption for Workers and Docker.">
     <meta property="og:image" content="https://tools.nodeauth.io/og-image.png">
+    <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="NodeAuth Tools – BYOS Deploy Wizard & Local Crypto Helper">
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://tools.nodeauth.io/">
     <meta name="twitter:title" content="NodeAuth BYOS Deploy Helper">
     <meta name="twitter:description"
-        content="Free browser-local toolkit for Cloudflare Worker and BYOS deployments: generate JWT secrets, encode Base64/Hex, and batch encrypt AES-256-GCM env variables.">
+        content="3-minute Cloudflare Workers deploy wizard plus browser-local secret generation, Base64/Hex encoding, and AES-256-GCM env encryption for Workers and Docker.">
     <meta name="twitter:image" content="https://tools.nodeauth.io/og-image.png">
     <!-- Structured Data -->
     <script id="ld-json" type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "NodeAuth BYOS Deploy Helper",
-        "url": "https://tools.nodeauth.io/",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Web",
-        "inLanguage": "en",
-        "description": "Free browser-local toolkit for NodeAuth BYOS and Cloudflare Worker deployments: generate high-strength JWT secrets, encode Base64/Hex, and batch encrypt AES-256-GCM environment variables.",
-        "image": "https://tools.nodeauth.io/og-image.png",
-        "featureList": [
-            "Cryptographically secure random JWT_SECRET and ENCRYPTION_KEY generator",
-            "Base64 and Hex environment variable encoder",
-            "AES-256-GCM batch encryptor with PBKDF2 key derivation and Logic Lock",
-            "100% browser-local execution with Web Crypto API"
-        ],
-        "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-        },
-        "publisher": {
-            "@type": "Organization",
-            "name": "NextMatrix LLC",
-            "url": "https://nextmatrix.app/"
-        }
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://nextmatrix.app/#organization",
+                "name": "NextMatrix LLC",
+                "url": "https://nextmatrix.app/",
+                "logo": "https://nextmatrix.app/logo.svg",
+                "sameAs": [
+                    "https://nextmatrix.app/",
+                    "https://github.com/nextmatrixllc/nodeauth"
+                ]
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://tools.nodeauth.io/#website",
+                "name": "NodeAuth Tools",
+                "alternateName": [
+                    "NodeAuth Deploy Helper",
+                    "NodeAuth BYOS Tools",
+                    "NodeAuth 部署辅助工具"
+                ],
+                "url": "https://tools.nodeauth.io/",
+                "inLanguage": ["en", "zh-CN"],
+                "about": {
+                    "@id": "https://nodeauth.io/#software"
+                },
+                "publisher": {
+                    "@id": "https://nextmatrix.app/#organization"
+                }
+            },
+            {
+                "@type": "WebPage",
+                "@id": "https://tools.nodeauth.io/#webpage",
+                "url": "https://tools.nodeauth.io/",
+                "name": "NodeAuth BYOS Deploy Helper",
+                "description": "NodeAuth BYOS Deploy Helper. 3-minute Cloudflare Workers deploy wizard plus browser-local secret generation, Base64/Hex encoding, and AES-256-GCM env encryption for Workers and Docker.",
+                "inLanguage": "en",
+                "isPartOf": {
+                    "@id": "https://tools.nodeauth.io/#website"
+                },
+                "about": {
+                    "@id": "https://nodeauth.io/#software"
+                },
+                "mainEntity": {
+                    "@id": "https://tools.nodeauth.io/#webapp"
+                },
+                "relatedLink": "https://nodeauth.io/"
+            },
+            {
+                "@type": "WebApplication",
+                "@id": "https://tools.nodeauth.io/#webapp",
+                "name": "NodeAuth BYOS Deploy Helper",
+                "url": "https://tools.nodeauth.io/",
+                "applicationCategory": "DeveloperApplication",
+                "operatingSystem": "Web",
+                "browserRequirements": "Requires JavaScript and Web Crypto API",
+                "inLanguage": "en",
+                "isAccessibleForFree": true,
+                "description": "3-minute Cloudflare Workers deploy wizard plus browser-local secret generation, Base64/Hex encoding, and AES-256-GCM env encryption for NodeAuth BYOS deployments.",
+                "image": "https://tools.nodeauth.io/og-image.png",
+                "featureList": [
+                    "Guided 3-minute Cloudflare Workers deploy wizard with GitHub auto-fork, D1 provisioning, domain binding, and OAuth setup",
+                    "Memory-only token handling for deployment wizard credentials",
+                    "Browser-local cryptographically secure JWT_SECRET and ENCRYPTION_KEY generator",
+                    "Base64 and Hex environment variable encoder",
+                    "Browser-local AES-256-GCM batch encryptor with PBKDF2 key derivation"
+                ],
+                "isRelatedTo": {
+                    "@id": "https://nodeauth.io/#software"
+                },
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://tools.nodeauth.io/"
+                },
+                "publisher": {
+                    "@id": "https://nextmatrix.app/#organization"
+                }
+            }
+        ]
     }
     </script>
     <!-- Google Fonts for typography -->

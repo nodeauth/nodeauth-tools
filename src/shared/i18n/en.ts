@@ -1,6 +1,6 @@
 export const EN_TITLE = 'NodeAuth BYOS Deploy Helper';
 export const EN_DESCRIPTION =
-    'NodeAuth BYOS Deploy Helper. Free browser-local toolkit for Cloudflare Worker and self-hosted deployments: generate JWT secrets, encode Base64/Hex, and batch encrypt AES-256-GCM env variables.';
+    'NodeAuth BYOS Deploy Helper. 3-minute Cloudflare Workers deploy wizard plus browser-local secret generation, Base64/Hex encoding, and AES-256-GCM env encryption for Workers and Docker.';
 
 export const EN_I18N: Record<string, string> = {
     page_title: EN_TITLE,

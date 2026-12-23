@@ -1,35 +1,72 @@
 import { ORIGIN } from '@/shared/constants';
 export const ZH_URL = `${ORIGIN}/cn/`;
-export const ZH_TITLE = 'NodeAuth 3分钟极速部署向导';
+export const ZH_TITLE = 'NodeAuth 部署辅助工具';
 export const ZH_DESCRIPTION =
-    '利用 Cloudflare Worker 全程免费托管。跟着向导点几下，全自动部署上线，新手也能轻松完成。免费浏览器本地开发工具集：生成高强度 JWT_SECRET 密钥、Base64/Hex 编码，以及基于 AES-256-GCM 的环境变量批量加密。';
+    'NodeAuth 自建部署辅助工具：提供 Cloudflare Workers 3 分钟极速部署向导，以及浏览器本地随机密钥生成、Base64/Hex 编码与 AES-256-GCM 环境变量批量加密，适用于 Workers 与 Docker 部署。';
 
 export const ZH_LD_JSON = {
     '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: ZH_TITLE,
-    url: ZH_URL,
-    applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Web',
-    inLanguage: 'zh-CN',
-    description: ZH_DESCRIPTION,
-    image: `${ORIGIN}/og-image.png`,
-    featureList: [
-        '高强度随机 JWT_SECRET 与 ENCRYPTION_KEY 密钥生成',
-        'Base64 与 Hex 环境变量前缀编码',
-        '支持 PBKDF2 密钥派生与 Logic Lock 的 AES-256-GCM 批量加密',
-        '100% 浏览器本地 Web Crypto API 执行，零数据上传',
+    '@graph': [
+        {
+            '@type': 'Organization',
+            '@id': 'https://nextmatrix.app/#organization',
+            name: 'NextMatrix LLC',
+            url: 'https://nextmatrix.app/',
+            logo: 'https://nextmatrix.app/logo.svg',
+            sameAs: ['https://nextmatrix.app/', 'https://github.com/nextmatrixllc/nodeauth'],
+        },
+        {
+            '@type': 'WebSite',
+            '@id': `${ORIGIN}/#website`,
+            name: 'NodeAuth Tools',
+            alternateName: ['NodeAuth Deploy Helper', 'NodeAuth BYOS Tools', 'NodeAuth 部署辅助工具'],
+            url: `${ORIGIN}/`,
+            inLanguage: ['en', 'zh-CN'],
+            about: { '@id': 'https://nodeauth.io/#software' },
+            publisher: { '@id': 'https://nextmatrix.app/#organization' },
+        },
+        {
+            '@type': 'WebPage',
+            '@id': `${ZH_URL}#webpage`,
+            url: ZH_URL,
+            name: ZH_TITLE,
+            description: ZH_DESCRIPTION,
+            inLanguage: 'zh-CN',
+            isPartOf: { '@id': `${ORIGIN}/#website` },
+            about: { '@id': 'https://nodeauth.io/#software' },
+            mainEntity: { '@id': `${ORIGIN}/#webapp` },
+            relatedLink: 'https://nodeauth.io/cn/',
+        },
+        {
+            '@type': 'WebApplication',
+            '@id': `${ORIGIN}/#webapp`,
+            name: ZH_TITLE,
+            url: ZH_URL,
+            applicationCategory: 'DeveloperApplication',
+            operatingSystem: 'Web',
+            browserRequirements: 'Requires JavaScript and Web Crypto API',
+            inLanguage: 'zh-CN',
+            isAccessibleForFree: true,
+            description: ZH_DESCRIPTION,
+            image: `${ORIGIN}/og-image.png`,
+            featureList: [
+                'Cloudflare Workers 3 分钟极速部署向导（自动 Fork、D1 建库、域名绑定与 GitHub OAuth 配置）',
+                '部署凭据仅暂存浏览器内存，无状态代理透传不落盘',
+                '浏览器本地高强度随机 JWT_SECRET 与 ENCRYPTION_KEY 密钥生成',
+                'Base64 与 Hex 环境变量前缀编码',
+                '支持 PBKDF2 密钥派生的浏览器本地 AES-256-GCM 批量加密',
+            ],
+            isRelatedTo: { '@id': 'https://nodeauth.io/#software' },
+            offers: {
+                '@type': 'Offer',
+                price: '0',
+                priceCurrency: 'USD',
+                availability: 'https://schema.org/InStock',
+                url: ZH_URL,
+            },
+            publisher: { '@id': 'https://nextmatrix.app/#organization' },
+        },
     ],
-    offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-    },
-    publisher: {
-        '@type': 'Organization',
-        name: 'NextMatrix LLC',
-        url: 'https://nextmatrix.app/',
-    },
 };
 
 export const ZH_I18N: Record<string, string> = {
